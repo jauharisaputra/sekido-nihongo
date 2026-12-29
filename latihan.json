@@ -1,0 +1,381 @@
+{
+ "catatan": "Latihan terbuka, jawabannya boleh dibaca siapa saja. Jangan salin soal ujian ke sini. Bahasa Jepangnya perlu diperiksa pengajar.",
+ "paket": [
+  {
+   "id": "n5-1-4",
+   "nama": "N5 Bab 1 sampai 4",
+   "choukai": [
+    {
+     "bab": 1,
+     "suara": "こんにちは。ハナです。マレーシアから きました。だいがくせいです。",
+     "tanya": "Hana datang dari mana?",
+     "pilihan": [
+      "Indonesia",
+      "Malaysia",
+      "Jepang"
+     ],
+     "benar": 1,
+     "arti": "Halo. Saya Hana. Saya datang dari Malaysia. Saya mahasiswa."
+    },
+    {
+     "bab": 1,
+     "suara": "やまださんは エンジニアですか。いいえ、きょうしです。",
+     "tanya": "Apa pekerjaan Yamada?",
+     "pilihan": [
+      "guru",
+      "insinyur",
+      "karyawan"
+     ],
+     "benar": 0,
+     "arti": "Apakah Yamada insinyur? Bukan, guru."
+    },
+    {
+     "bab": 2,
+     "suara": "あの くるまは だれのですか。せんせいのです。",
+     "tanya": "Mobil itu punya siapa?",
+     "pilihan": [
+      "teman",
+      "saya",
+      "guru"
+     ],
+     "benar": 2,
+     "arti": "Mobil itu punya siapa? Punya guru."
+    },
+    {
+     "bab": 2,
+     "suara": "これは さいふですか、スマホですか。スマホです。",
+     "tanya": "Benda apa itu?",
+     "pilihan": [
+      "dompet",
+      "HP",
+      "kunci"
+     ],
+     "benar": 1,
+     "arti": "Ini dompet atau HP? HP."
+    },
+    {
+     "bab": 3,
+     "suara": "すみません、トイレは どこですか。トイレは さんがいです。",
+     "tanya": "Di mana toiletnya?",
+     "pilihan": [
+      "lantai 3",
+      "lantai 4",
+      "lantai 1"
+     ],
+     "benar": 0,
+     "arti": "Permisi, toilet di mana? Toilet di lantai tiga."
+    },
+    {
+     "bab": 3,
+     "suara": "この パンは いくらですか。ひゃく はちじゅうえんです。",
+     "tanya": "Berapa harga rotinya?",
+     "pilihan": [
+      "108 yen",
+      "800 yen",
+      "180 yen"
+     ],
+     "benar": 2,
+     "arti": "Roti ini berapa? 180 yen."
+    },
+    {
+     "bab": 4,
+     "suara": "ぎんこうは なんじまでですか。ごご さんじまでです。",
+     "tanya": "Bank tutup pukul berapa?",
+     "pilihan": [
+      "9.00",
+      "15.00",
+      "16.00"
+     ],
+     "benar": 1,
+     "arti": "Bank buka sampai pukul berapa? Sampai pukul tiga sore."
+    },
+    {
+     "bab": 4,
+     "suara": "パーティーは きんようびですか。いいえ、もくようびです。",
+     "tanya": "Kapan pestanya?",
+     "pilihan": [
+      "Kamis",
+      "Jumat",
+      "Rabu"
+     ],
+     "benar": 0,
+     "arti": "Pestanya hari Jumat? Bukan, hari Kamis."
+    }
+   ],
+   "kaiwa": [
+    {
+     "bab": 1,
+     "judul": "Bertemu di acara kursus",
+     "giliran": [
+      {
+       "suara": "はじめまして。やまだです。どうぞ よろしく。",
+       "arti": "Perkenalkan, saya Yamada. Senang bertemu.",
+       "tugas": "Balas salamnya dan sebut namamu.",
+       "contoh": "はじめまして。（なまえ）です。どうぞ よろしく おねがいします。"
+      },
+      {
+       "suara": "がくせいですか。",
+       "arti": "Apakah kamu pelajar?",
+       "tugas": "Jawab sesuai keadaanmu.",
+       "contoh": "はい、がくせいです。／いいえ、かいしゃいんです。"
+      },
+      {
+       "suara": "どこから きましたか。",
+       "arti": "Datang dari mana?",
+       "tugas": "Sebut kota atau negaramu.",
+       "contoh": "シンカワンから きました。"
+      }
+     ]
+    },
+    {
+     "bab": 2,
+     "judul": "Barang yang tertinggal",
+     "giliran": [
+      {
+       "suara": "すみません、これは あなたの かさですか。",
+       "arti": "Permisi, ini payungmu?",
+       "tugas": "Bilang bukan milikmu.",
+       "contoh": "いいえ、わたしのじゃ ありません。"
+      },
+      {
+       "suara": "じゃあ、だれの かさですか。",
+       "arti": "Kalau begitu, payung siapa?",
+       "tugas": "Bilang itu punya Hana.",
+       "contoh": "ハナさんのです。"
+      }
+     ]
+    },
+    {
+     "bab": 3,
+     "judul": "Di toko",
+     "giliran": [
+      {
+       "suara": "いらっしゃいませ。",
+       "arti": "Selamat datang.",
+       "tugas": "Tanyakan harga jam yang kamu pegang.",
+       "contoh": "すみません、この とけいは いくらですか。"
+      },
+      {
+       "suara": "さんぜんえんです。",
+       "arti": "3.000 yen.",
+       "tugas": "Tanyakan buatan mana.",
+       "contoh": "どこの とけいですか。"
+      },
+      {
+       "suara": "にほんの とけいです。",
+       "arti": "Jam buatan Jepang.",
+       "tugas": "Bilang kamu mau membelinya.",
+       "contoh": "じゃあ、これを ください。"
+      }
+     ]
+    },
+    {
+     "bab": 4,
+     "judul": "Membuat janji",
+     "giliran": [
+      {
+       "suara": "にちようびは どうですか。",
+       "arti": "Bagaimana kalau hari Minggu?",
+       "tugas": "Terima, lalu tanyakan jam berapa.",
+       "contoh": "いいですね。なんじが いいですか。"
+      },
+      {
+       "suara": "ごぜん じゅうじは どうですか。",
+       "arti": "Bagaimana kalau pukul 10 pagi?",
+       "tugas": "Kamu kurang bisa. Tawarkan jam lain.",
+       "contoh": "すみません、じゅうじは ちょっと…。ごご いちじは どうですか。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n5-5-8",
+   "nama": "N5 Bab 5 sampai 8",
+   "choukai": [
+    {
+     "bab": 5,
+     "suara": "まいにち ろくじに おきます。じゅういちじに ねます。",
+     "tanya": "Pukul berapa ia tidur?",
+     "pilihan": [
+      "pukul 6",
+      "pukul 10",
+      "pukul 11"
+     ],
+     "benar": 2,
+     "arti": "Setiap hari saya bangun pukul enam. Saya tidur pukul sebelas."
+    },
+    {
+     "bab": 5,
+     "suara": "けさ パンを たべましたか。いいえ、くだものを たべました。",
+     "tanya": "Apa yang ia makan tadi pagi?",
+     "pilihan": [
+      "buah",
+      "roti",
+      "telur"
+     ],
+     "benar": 0,
+     "arti": "Apakah tadi pagi makan roti? Tidak, saya makan buah."
+    },
+    {
+     "bab": 6,
+     "suara": "しんかんせんで きょうとへ いきますか。いいえ、バスで いきます。",
+     "tanya": "Naik apa ia ke Kyoto?",
+     "pilihan": [
+      "kereta cepat",
+      "bus",
+      "pesawat"
+     ],
+     "benar": 1,
+     "arti": "Apakah ke Kyoto naik kereta cepat? Tidak, saya naik bus."
+    },
+    {
+     "bab": 6,
+     "suara": "いつ くにへ かえりますか。らいげつの とおかに かえります。",
+     "tanya": "Kapan ia pulang ke negaranya?",
+     "pilihan": [
+      "tanggal 10 bulan ini",
+      "tanggal 4 bulan depan",
+      "tanggal 10 bulan depan"
+     ],
+     "benar": 2,
+     "arti": "Kapan pulang ke negara asal? Saya pulang tanggal 10 bulan depan."
+    },
+    {
+     "bab": 7,
+     "suara": "いっしょに えいがを みませんか。ええ、いいですね。なんじに あいましょうか。",
+     "tanya": "Apakah temannya mau?",
+     "pilihan": [
+      "mau",
+      "tidak mau",
+      "belum tahu"
+     ],
+     "benar": 0,
+     "arti": "Mau menonton film bersama? Ya, boleh. Kita bertemu pukul berapa, ya?"
+    },
+    {
+     "bab": 7,
+     "suara": "どこで かいものを しましたか。スーパーで やさいを かいました。",
+     "tanya": "Apa yang ia beli?",
+     "pilihan": [
+      "daging",
+      "sayur",
+      "ikan"
+     ],
+     "benar": 1,
+     "arti": "Berbelanja di mana? Saya membeli sayur di supermarket."
+    },
+    {
+     "bab": 8,
+     "suara": "いもうとに ほんを あげました。いもうとは わたしに かばんを くれました。",
+     "tanya": "Apa yang diterima pembicara?",
+     "pilihan": [
+      "buku",
+      "jam",
+      "tas"
+     ],
+     "benar": 2,
+     "arti": "Saya memberi buku kepada adik perempuan saya. Adik memberi saya tas."
+    },
+    {
+     "bab": 8,
+     "suara": "すみません、これは にほんごで なんですか。「はさみ」です。",
+     "tanya": "Benda apa itu?",
+     "pilihan": [
+      "gunting",
+      "sumpit",
+      "kertas"
+     ],
+     "benar": 0,
+     "arti": "Permisi, ini dalam bahasa Jepang apa? “Hasami”."
+    }
+   ],
+   "kaiwa": [
+    {
+     "bab": 5,
+     "judul": "Kegiatan kemarin",
+     "giliran": [
+      {
+       "suara": "きのう なにを しましたか。",
+       "arti": "Kemarin kamu melakukan apa?",
+       "tugas": "Ceritakan dua kegiatan. Hubungkan dengan それから.",
+       "contoh": "しゅくだいを しました。それから、テレビを みました。"
+      },
+      {
+       "suara": "いいですね。なんじに ねましたか。",
+       "arti": "Wah, bagus. Tidurnya pukul berapa?",
+       "tugas": "Jawab kira-kira pukul berapa.",
+       "contoh": "じゅうじごろ ねました。"
+      }
+     ]
+    },
+    {
+     "bab": 6,
+     "judul": "Rencana minggu depan",
+     "giliran": [
+      {
+       "suara": "らいしゅう どこへ いきますか。",
+       "arti": "Minggu depan pergi ke mana?",
+       "tugas": "Sebut satu tempat.",
+       "contoh": "うみへ いきます。"
+      },
+      {
+       "suara": "だれと いきますか。",
+       "arti": "Dengan siapa?",
+       "tugas": "Sebut temanmu pergi dan kendaraannya.",
+       "contoh": "かぞくと いきます。バスで いきます。"
+      },
+      {
+       "suara": "いいですね。きを つけて ください。",
+       "arti": "Wah, enak. Hati-hati, ya.",
+       "tugas": "Ucapkan terima kasih, lalu tanyakan rencananya.",
+       "contoh": "ありがとうございます。さとうさんは どこへ いきますか。"
+      }
+     ]
+    },
+    {
+     "bab": 7,
+     "judul": "Mengajak makan",
+     "giliran": [
+      {
+       "suara": "もう ひるごはんを たべましたか。",
+       "arti": "Sudah makan siang?",
+       "tugas": "Jawab belum, lalu ajak makan bersama.",
+       "contoh": "いいえ、まだです。いっしょに たべませんか。"
+      },
+      {
+       "suara": "ええ、いいですね。どこで たべましょうか。",
+       "arti": "Boleh. Kita makan di mana, ya?",
+       "tugas": "Usulkan satu tempat.",
+       "contoh": "あの レストランは どうですか。"
+      },
+      {
+       "suara": "いいですね。じゃあ、いきましょう。",
+       "arti": "Bagus. Kalau begitu, ayo.",
+       "tugas": "Sambut dengan ajakan yang sama.",
+       "contoh": "ええ、いきましょう。"
+      }
+     ]
+    },
+    {
+     "bab": 8,
+     "judul": "Hadiah ulang tahun",
+     "giliran": [
+      {
+       "suara": "いい かばんですね。",
+       "arti": "Tasnya bagus, ya.",
+       "tugas": "Ucapkan terima kasih, lalu bilang kamu menerimanya dari siapa.",
+       "contoh": "ありがとうございます。あねに もらいました。"
+      },
+      {
+       "suara": "おねえさんの たんじょうびは いつですか。",
+       "arti": "Ulang tahun kakakmu kapan?",
+       "tugas": "Jawab bulan depan, lalu sebut hadiah yang akan kamu berikan.",
+       "contoh": "らいげつです。はなを あげます。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

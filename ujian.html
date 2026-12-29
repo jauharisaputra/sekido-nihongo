@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id" translate="no">
+<head>
+<meta charset="utf-8">
+<title>Ujian Sekido Nihongo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Latihan mendengar dan bercakap, ujian per 4 bab, dan ujian kelulusan Sekido Nihongo.">
+<meta name="google" content="notranslate">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23d92b2b' d='M22 46a34 34 0 0 1 68 0z'/%3E%3Cpath fill='%230b7a75' d='M10 54a34 34 0 0 0 68 0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#fff;--ink:#063f46;--mute:#48686c;--soft:#ffeedd;--card:#fff;--line:#d9c7b6;--blue:#0b7a75;--pri:#0b7a75;--mt:#d92b2b;--ml:#0b7a75;--yel:#ffcf9e;--red:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#053238;--ink:#fff;--mute:#a9cdca;--soft:#0a4249;--card:#0d4c53;--line:#33757a;--blue:#7fd6c8;--mt:#ff6257;--ml:#7fd6c8;--red:#ffaaa2;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#053238;--ink:#fff;--mute:#a9cdca;--soft:#0a4249;--card:#0d4c53;--line:#33757a;--blue:#7fd6c8;--mt:#ff6257;--ml:#7fd6c8;--red:#ffaaa2;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-wrap:break-word;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:900;text-wrap:balance}h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(23px,4vw,30px)}h3{font-size:19px}p,ul,ol{margin:0}ul,ol{padding-left:20px}a{color:var(--blue)}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 56px;display:grid;gap:22px;align-content:start}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:6px max(5vw,16px);border-bottom:6px solid var(--pri);background:linear-gradient(var(--mt),var(--mt)) left bottom/64px 0 no-repeat}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}nav a:first-child{margin-right:auto;font-weight:900;font-size:19px;gap:8px}nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.lg{flex:none;height:34px;width:auto}.mute{color:var(--mute)}.pre{white-space:pre-line}
+.btn{font:inherit;font-weight:900;color:var(--ink);background:none;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{color:var(--red)}.btn:disabled{opacity:.55;cursor:default}.btn[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.box{background:var(--soft);border-radius:18px;padding:clamp(16px,4vw,28px);display:grid;gap:16px}
+.org{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.list{display:grid;gap:12px}.kls{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+label,legend{font-weight:700;display:grid;gap:6px;padding:0}fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}textarea{min-height:96px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:22px;min-height:22px;height:22px;margin:2px 0;accent-color:var(--pri);flex:none}
+.cek{display:flex;gap:10px;align-items:flex-start;font-weight:500;min-height:44px;padding:8px 0}small{font-weight:500;color:var(--mute);font-size:14px}
+main,.list,.box,.org,.soal{grid-template-columns:minmax(0,1fr)}
+.dua{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:end}
+.err{color:var(--red);font-weight:700}
+.chip{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px;background:var(--soft);color:var(--ink)}.org .chip{border:1px solid var(--line)}
+.chip.y{background:var(--yel);color:#063f46}.chip.g{background:#0f6b46;color:#fff}.chip.r{background:#8f1f18;color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px}.tabs .btn{flex:none;min-height:44px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--blue)}
+dialog{border:0;border-radius:18px;padding:22px;width:min(480px,calc(100vw - 32px));background:var(--card);color:var(--ink)}dialog::backdrop{background:#021c20bb}dialog form{display:grid;gap:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#063f46;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);z-index:30;border:2px solid #fff}
+#demo{background:var(--yel);color:#063f46;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-weight:700}#demo span{flex:1 1 240px}#demo button{font:inherit;font-weight:900;min-height:44px;padding:4px 14px;border:2px solid #063f46;border-radius:10px;background:none;color:inherit;cursor:pointer}#demo [aria-pressed=true]{background:#063f46;color:#fff}
+/* lembar ujian */
+#atas{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line);display:grid;align-content:center;gap:6px;padding:8px 128px 8px 0;min-height:100px;margin-top:calc(-1*clamp(20px,4vw,44px))}
+#jam{font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}#jam.sempit{color:var(--red)}
+#kamera{width:112px;height:84px;border-radius:12px;overflow:hidden;background:#021c20;position:sticky;top:8px;z-index:12;align-self:flex-end;flex:none;margin:8px max(16px,calc(50vw - 524px)) -92px 0}body.lain #kamera{display:none}#kamera>*{width:100%;height:100%;border:0;display:block;object-fit:cover}#kamera.besar{position:static;width:min(420px,calc(100% - 32px));height:auto;aspect-ratio:4/3;align-self:center;margin:20px 0 0}#kamera video{transform:scaleX(-1)}
+.soal{border:2px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;background:var(--card)}.jp{font-size:21px;line-height:1.7;font-weight:700}.baca{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:18px;line-height:1.9;white-space:pre-line}
+.pil{display:grid;gap:8px}.pil label{display:flex;gap:10px;align-items:center;font-weight:500;border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;cursor:pointer;font-size:17px}.pil label:has(input:checked){border-color:var(--pri);background:var(--soft)}
+.pot{display:flex;flex-wrap:wrap;gap:8px}.pot .btn{font-weight:700;font-size:18px;padding:6px 14px}.jalur{min-height:62px;border-bottom:6px solid var(--pri);padding:6px 0}
+.tirai{position:fixed;inset:0;background:var(--bg);z-index:20;display:grid;place-content:center;gap:14px;justify-items:center;text-align:center;padding:24px}
+.pesan{background:var(--yel);color:#063f46;border-radius:12px;padding:10px 14px;font-weight:700}
+.rek{width:16px;height:16px;border-radius:50%;background:var(--mt);display:inline-block}
+/* pemantau */
+.ubin{padding:0;overflow:hidden;gap:0}.ubin .v{aspect-ratio:4/3;background:#021c20;position:relative}.ubin .v>*{width:100%;height:100%;border:0;display:block;object-fit:cover}.ubin .b{padding:12px 14px;display:grid;gap:8px}.ubin.x{border-color:var(--mt)}
+.foto{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.foto img{width:100%;border-radius:8px;display:block}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}audio{width:100%}
+.kaki{padding:20px max(5vw,16px);background:#053238;color:#fff;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}.kaki a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:480px){nav a:first-child{flex:1 0 100%}}
+@media(prefers-reduced-motion:no-preference){.rek{animation:k 1s infinite alternate}@keyframes k{to{opacity:.25}}}
+</style>
+</head>
+<body>
+<div id="demo" hidden><span>Versi contoh. Semua murid di sini karangan, dan video langsungnya hanya ditiru di layar ini.</span><button type="button" id="dM">Sebagai murid</button><button type="button" id="dP">Sebagai pengajar</button><button type="button" id="dU">Ulangi</button></div>
+<nav aria-label="Menu" id="menu"><a href="#ujian"><svg class="lg" viewBox="6 8 88 84" aria-hidden="true"><path fill="var(--mt)" d="M22 46a34 34 0 0 1 68 0z"/><path fill="var(--ml)" d="M10 54a34 34 0 0 0 68 0z"/></svg>Sekido Nihongo</a><a href="#ujian" data-m="ujian">Ujian</a><a href="#latihan" data-m="latihan">Latihan</a></nav>
+<div id="kamera" hidden></div>
+<main id="vMurid"></main><main id="vLatihan" hidden></main><main id="vPengajar" hidden></main>
+<footer class="kaki" id="kaki"><b>Sekido Nihongo</b><a href="index.html" id="web">Web kursus</a><a href="#pengajar">Halaman pengajar</a></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const API_URL = ''; // alamat web app Apps Script, sama dengan index.html
+const D = window.CONTOH, $ = i => document.getElementById(i), VDO = 'https://vdo.ninja';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { return null; } };
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+async function api(action, b = {}) {
+  let r;
+  if (D) { await new Promise(s => setTimeout(s, 60)); r = D.kirim({ ...b, action }); }
+  else { if (!API_URL) throw new Error('Halaman ini sedang disiapkan.'); try { r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...b, action }) })).json(); } catch (e) { const x = new Error('Koneksi bermasalah. Coba lagi.'); x.jaringan = true; throw x; } }
+  if (!r.ok) throw new Error(r.error); return r;
+}
+const toast = t => { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3800); };
+const chip = (t, k = '') => `<span class="chip ${k}">${esc(t)}</span>`;
+const jam = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function tanya(judul, isi, ya, bahaya) { return new Promise(s => { const d = $('dlg'); d.innerHTML = `<form method="dialog"><h2>${esc(judul)}</h2><p>${esc(isi)}</p><div class="row"><button class="btn ${bahaya ? 'd' : 'p'}" value="ya">${esc(ya)}</button><button class="btn" value="">Batal</button></div></form>`; d.onclose = () => { s(d.returnValue === 'ya'); d.returnValue = ''; }; d.returnValue = ''; d.showModal(); }); }
+function isian(judul, label, awal, tipe = 'text') { return new Promise(s => { const d = $('dlg'); d.innerHTML = `<form method="dialog"><h2>${esc(judul)}</h2><label>${esc(label)}<input id="isi1" type="${tipe}" maxlength="200" value="${esc(awal)}" required></label><div class="row"><button class="btn p" value="ya">Kirim</button><button class="btn" value="" formnovalidate>Batal</button></div></form>`; d.onclose = () => { s(d.returnValue === 'ya' ? $('isi1').value : null); d.returnValue = ''; }; d.returnValue = ''; d.showModal(); }); }
+/* pasang(el, {klik:{nama: fn}}) : satu pendengar per tampilan */
+function pasang(v, aksi) { v.onclick = async e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled || !aksi[b.dataset.a]) return; b.disabled = true; try { await aksi[b.dataset.a](b.dataset, b); } catch (x) { galat(x); } finally { b.disabled = false; } }; }
+function kirimForm(f, kerja) { f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('button:not([type=button])'), er = f.querySelector('.err'), t = b.textContent; b.disabled = true; b.textContent = 'Sebentar…'; if (er) er.hidden = true; try { await kerja(); } catch (x) { if (er && x.message !== 'SESI') { er.textContent = x.message; er.hidden = false; } else galat(x); } finally { b.disabled = false; b.textContent = t; } }; }
+
+/* ---------- suara Jepang dari HP ---------- */
+let suaraJ = null;
+const cariSuara = () => { try { suaraJ = speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang)) || null; } catch (e) {} };
+if ('speechSynthesis' in window) { cariSuara(); speechSynthesis.onvoiceschanged = cariSuara; }
+function ucap(teks, laju = .82) {
+  return new Promise((ok, no) => {
+    if (!('speechSynthesis' in window)) return no(new Error('HP ini tidak punya suara Jepang. Coba buka lewat Chrome.'));
+    cariSuara(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(teks); u.lang = 'ja-JP'; u.rate = laju; if (suaraJ) u.voice = suaraJ; let mulai = false;
+    u.onstart = () => { mulai = true; }; u.onend = () => ok(); u.onerror = e => no(new Error('Suara Jepang tidak bisa diputar di HP ini. Beri tahu pengajar.'));
+    speechSynthesis.speak(u); setTimeout(() => { if (!mulai) { speechSynthesis.cancel(); no(new Error('Suara Jepang belum siap di HP ini. Coba tekan lagi.')); } }, 4000);
+  });
+}
+const kePutar = (d, m) => 'data:' + (m || 'audio/webm') + ';base64,' + d;
+const putarAudio = src => new Promise((ok, no) => { const a = new Audio(src); a.onended = ok; a.onerror = () => no(new Error('Audio tidak bisa diputar.')); a.play().catch(no); });
+const keB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(blob); });
+/* perekam: hanya di memori sampai dikirim */
+async function rekam(detik, detak) {
+  const st = await navigator.mediaDevices.getUserMedia({ audio: true }), tipe = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg'].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+  const r = new MediaRecorder(st, tipe ? { mimeType: tipe, audioBitsPerSecond: 32000 } : {}), p = []; r.ondataavailable = e => { if (e.data.size) p.push(e.data); };
+  const selesai = new Promise(s => { r.onstop = () => { st.getTracks().forEach(t => t.stop()); clearInterval(tm); s(new Blob(p, { type: r.mimeType })); }; });
+  let n = detik; detak(n); const tm = setInterval(() => { n--; detak(n); if (n <= 0 && r.state !== 'inactive') r.stop(); }, 1000); r.start(); return { stop: () => { if (r.state !== 'inactive') r.stop(); }, selesai };
+}
+const izinMik = e => e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'Mikrofon belum diizinkan. Izinkan mikrofon untuk halaman ini, lalu coba lagi.' : e && e.name === 'NotFoundError' ? 'Mikrofon tidak ditemukan.' : 'Rekaman tidak bisa dimulai.';
+
+/* ================= MURID ================= */
+const vM = $('vMurid'); let sesi = ss('uj_s'), B = null, X = null, terakhir = null;
+function galat(e) {
+  if (e.message === 'SESI') { if (rute() === 'pengajar') { tok = null; ss('kj_t', null); gambarP(); toast('Sesi berakhir. Masuk lagi.'); } else { if (X) { X.butuhMasuk = true; } else { sesi = null; ss('uj_s', null); B = null; gambarM(); toast('Sesi berakhir. Masuk lagi.'); } } }
+  else toast(e.message);
+}
+function gambarM() {
+  if (X) return;
+  if (!D && !API_URL) { vM.innerHTML = '<h1>Ujian</h1><div class="box"><p>Ujian belum dibuka. Pengajar akan memberi tahu jadwalnya.</p><p>Sambil menunggu, kamu bisa berlatih mendengar dan bercakap. Latihannya bebas diulang dan tidak dinilai.</p><div><a class="btn p" href="#latihan">Buka latihan</a></div></div>'; return; }
+  if (!sesi || !B) {
+    vM.innerHTML = `<h1>Ujian</h1><p>Masuk dengan nomor pendaftaran dan nomor WhatsApp yang kamu daftarkan.</p><form class="box" id="fM"><div class="dua"><label>Nomor pendaftaran<input id="mId" placeholder="SN-……" maxlength="12" autocapitalize="characters" autocomplete="off" required></label><label>Nomor WhatsApp<input id="mHp" type="tel" inputmode="tel" maxlength="20" placeholder="08…" required></label></div><p class="err" role="alert" hidden></p><div><button class="btn p">Masuk</button></div></form><p class="mute">Belum mau ujian? <a href="#latihan">Coba latihan mendengar dan bercakap</a>.</p>`;
+    if (D) { $('mId').value = D.murid.id; $('mHp').value = D.murid.hp; }
+    kirimForm($('fM'), async () => { const r = await api('u_masuk', { id: $('mId').value, hp: $('mHp').value }); sesi = r.sesi; ss('uj_s', sesi); B = r; gambarM(); }); return;
+  }
+  const h = x => x.status === 'periksa' ? chip('Menunggu penilaian bercakap', 'y') : chip(`Nilai ${x.total}, ${x.lulus ? 'lulus' : 'belum lulus'}`, x.lulus ? 'g' : 'r');
+  vM.innerHTML = `<div class="top"><h1>Halo, ${esc(B.murid.nama)}</h1><button class="btn" data-a="keluar">Ganti murid</button></div>` + (B.murid.anak && !B.murid.izin_ortu ? `<p class="pesan">Sebelum ujian, orang tua atau walimu perlu memberi izin langsung ke ${esc(B.pengajar || 'pengajar')}.</p>` : '') +
+    (B.ujian.length ? `<div class="kls">${B.ujian.map(u => `<section class="org"><h2>${esc(u.nama)}</h2><p>${u.jumlah} soal, ${u.menit} menit. ${u.bercakap === 'langsung' ? 'Bercakap diuji langsung oleh pengajar.' : 'Termasuk mendengar dan bercakap.'}</p>${u.hasil.map(x => `<div class="org"><div class="row">${h(x)}<small>${esc(x.waktu)}</small></div>${x.nilai ? `<table>${Object.entries(x.nilai).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')}</table><small>Batas lulus ${esc(x.batas)}. Nilai akhir memakai bobot tiap bagian.</small>` : ''}</div>`).join('')}${u.jalan ? `<button class="btn p" data-a="lanjut" data-id="${esc(u.jalan)}">Lanjutkan ujian</button>` : u.buka && u.sisa ? `<small>Kesempatan tersisa: ${u.sisa}</small><button class="btn p" data-a="siap" data-id="${esc(u.id)}" ${B.murid.anak && !B.murid.izin_ortu ? 'disabled' : ''}>Siapkan ujian</button>` : `<small>${u.buka ? 'Kesempatanmu sudah terpakai semua.' : 'Ujian ini sedang ditutup.'}</small>`}</section>`).join('')}</div>` : '<p class="box">Belum ada ujian yang dibuka untukmu.</p>');
+  pasang(vM, { keluar: () => { sesi = B = null; ss('uj_s', null); gambarM(); }, siap: d => halIzin(d.id), lanjut: d => lanjutkan(d.id) });
+}
+async function muatM() { if (sesi && !X) { try { B = await api('u_beranda', { sesi }); } catch (e) { if (e.message !== 'SESI') toast(e.message); sesi = B = null; ss('uj_s', null); } } gambarM(); }
+async function halIzin(ujian) {
+  const n = await api('u_naskah', { sesi, ujian }); scrollTo(0, 0);
+  vM.innerHTML = `<h1>${esc(n.nama)}</h1><section class="box"><h2>Yang diawasi selama ujian</h2><ul>${n.isi.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section><form id="fI" class="list"><label class="cek"><input type="checkbox" id="iS" required> <span>Saya sudah membaca dan setuju diawasi seperti di atas.</span></label>${n.anak ? `<label class="cek"><input type="checkbox" id="iW" required> <span>Saya ${esc(n.wali || 'orang tua atau wali')}, orang tua atau wali murid ini. Saya sudah membaca dan mengizinkan.</span></label>` : ''}<p class="err" role="alert" hidden></p><div class="row"><button class="btn p">Setuju dan lanjut</button><button class="btn" type="button" data-a="batal">Tidak setuju</button></div></form>`;
+  pasang(vM, { batal: () => { toast('Ujian tidak dimulai. Kamera tidak dinyalakan.'); gambarM(); } });
+  kirimForm($('fI'), async () => { const r = await api('u_izin', { sesi, ujian, setuju: $('iS').checked, wali: !!($('iW') && $('iW').checked) }); halKamera(r, n); });
+}
+/* ---------- kamera: VDO.Ninja untuk video langsung, aliran kecil sendiri untuk foto ---------- */
+const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const wajah = `<svg viewBox="0 0 160 120" role="img" aria-label="Gambar pengganti kamera"><rect width="160" height="120" fill="#17686a"/><circle cx="80" cy="52" r="24" fill="#ffcf9e"/><path d="M54 50a26 26 0 0 1 52 0q-26-16-52 0z" fill="#053238"/><path d="M34 120q4-38 46-38t46 38z" fill="#d92b2b"/></svg>`;
+const K = {
+  siaran: null, st: null, hidup: false, mati: true, tiruan: false, status: '', kab: () => {}, e: null, f: {},
+  async nyala(besar, siaran, at) {
+    this.e = $('kamera'); this.e.className = besar ? 'besar' : ''; this.e.hidden = false; this.siaran = siaran; this.at = at; this.mati = false; this.hidup = false; this.f = {};
+    if (at.video === 'ya' && !D) this.bingkai(); else await this.sendiri(true);
+  },
+  bingkai() {
+    const q = new URLSearchParams({ push: this.siaran.id, password: this.siaran.sandi, label: 'Murid', webcam: '', autostart: '', q: '2', fps: '15', facing: 'user', cleanoutput: '', nosettings: '', novideobutton: '', nomicbutton: '', nohangupbutton: '', iframetarget: location.origin });
+    if (this.at.suara !== 'ya') q.set('audiodevice', '0');
+    this.hidup = false; this.f = {}; this.e.innerHTML = ''; const i = document.createElement('iframe'); i.title = 'Kamera ujian'; i.allow = 'camera *; microphone *; autoplay'; i.src = VDO + '/?' + q; this.e.append(i); this.i = i; this.kab('Menyambungkan kamera…'); clearTimeout(this.tm); this.tm = setTimeout(() => { if (!this.hidup && !this.mati) this.kab('Kamera belum tersambung.', true); }, 35000);
+  },
+  dengar(e) {
+    if (e.origin !== VDO || !this.i || e.source !== this.i.contentWindow || !e.data) return; const a = e.data.action, f = this.f, v = e.data.value;
+    if (a === 'started-camera') f.kam = true; else if (a === 'camera-share') f.kam = v !== false; else if (a === 'seeding-started') f.kirim = true; else if (a === 'seeding') f.kirim = !!v; else if (a === 'video-mute-state') f.bisu = !!v; else if (a === 'hungup') f.kam = f.kirim = false; else return;
+    this.ubah(!!(f.kam && f.kirim && !f.bisu));
+  },
+  ubah(h) { if (h === this.hidup || this.mati) return; this.hidup = h; clearTimeout(this.tm); this.kab(h ? 'Kamera menyala.' : 'Kamera terputus.', !h); if (h && this.at.foto === 'ya' && !this.st && !iOS) this.sendiri(false); if (!h && !D && this.at.video === 'ya') this.ulang = setTimeout(() => { if (!this.hidup && !this.mati) this.bingkai(); }, 8000); },
+  async sendiri(utama) {
+    if (utama && this.at.video !== 'ya' && this.at.foto !== 'ya') { this.e.hidden = true; this.hidup = true; this.kab('Ujian ini tanpa kamera.'); return; }
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 10 } } }); if (this.mati) return st.getTracks().forEach(t => t.stop());
+      this.st = st; const v = document.createElement('video'); v.muted = v.autoplay = v.playsInline = true; v.srcObject = st; this.v = v; if (utama) { this.e.innerHTML = ''; this.e.append(v); st.getVideoTracks()[0].onended = () => { this.st = null; this.ubah(false); }; } v.play().catch(() => {});
+      if (utama) this.ubah(true);
+    } catch (e) {
+      if (!utama) { this.gagalFoto = true; return; }
+      if (D) { this.tiruan = true; this.e.innerHTML = wajah; this.ubah(true); this.kab('Kamera tidak tersedia di sini, jadi contoh ini memakai gambar.'); return; }
+      this.kab(e.name === 'NotAllowedError' ? 'Kamera belum diizinkan. Izinkan kamera untuk halaman ini, lalu coba lagi.' : 'Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakai kamera, lalu coba lagi.', true);
+    }
+  },
+  foto() {
+    if (this.tiruan) return D.foto; const v = this.v; if (!this.st || !v || !v.videoWidth) return ''; const c = document.createElement('canvas'); c.width = 320; c.height = Math.round(320 * v.videoHeight / v.videoWidth); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); const d = c.toDataURL('image/jpeg', .6).split(',')[1]; return d.length < 290000 ? d : '';
+  },
+  padam() { this.mati = true; $('kamera').hidden = true; this.hidup = false; clearTimeout(this.tm); clearTimeout(this.ulang); if (this.i) { try { this.i.contentWindow.postMessage({ close: true }, VDO); } catch (e) {} const i = this.i; setTimeout(() => i.remove(), 400); this.i = null; } if (this.st) this.st.getTracks().forEach(t => t.stop()); this.st = this.v = null; this.tiruan = false; }
+};
+addEventListener('message', e => K.dengar(e));
+async function halKamera(r, n) {
+  scrollTo(0, 0); const pk = n.aturan.video === 'ya' || n.aturan.foto === 'ya';
+  vM.innerHTML = `<h1>${pk ? 'Cek kamera' : 'Siap mulai'}</h1><div class="box"><p id="kst" role="status"></p><ul>${pk ? '<li>Taruh HP di tempat yang tetap. Seluruh wajahmu terlihat.</li>' : ''}<li>Matikan terjemahan otomatis dan notifikasi.</li><li>Pakai koneksi yang stabil dan baterai yang cukup.</li><li>Waktu mulai berjalan setelah kamu menekan Mulai ujian.</li></ul><div class="row"><button class="btn p" id="kM" data-a="mulai" disabled>Mulai ujian</button><button class="btn" data-a="ulang">Coba kamera lagi</button><button class="btn" data-a="batal">Batal</button></div></div>`;
+  K.kab = t => { const e = $('kst'); if (!e) return; e.textContent = t; $('kM').disabled = !K.hidup; };
+  pasang(vM, { batal: () => { K.padam(); muatM(); }, ulang: async () => { K.padam(); await K.nyala(1, r.siaran, n.aturan); }, mulai: async () => { const x = await api('u_mulai', { sesi, percobaan: r.percobaan }); mulaiLembar(x.lembar); } });
+  await K.nyala(1, r.siaran, n.aturan); $('kM').disabled = !K.hidup;
+}
+async function lanjutkan(id) {
+  const r = await api('u_lanjut', { sesi, percobaan: id }); if (r.tutup) return muatM(); const l = r.lembar;
+  mulaiLembar(l); await K.nyala(0, l.siaran, l.aturan);
+}
+/* ---------- lembar ujian ---------- */
+function mulaiLembar(l) {
+  let sim = null; try { sim = JSON.parse(ls('uj_' + l.id)); } catch (e) {}
+  X = { l, j: l.jawaban || {}, rev: l.rev, putar: l.putar || {}, rek: new Set(l.rekaman), langgar: l.langgar, pesan: l.pesan || [], usai: Date.now() + l.sisa, bag: 0, kej: [], kotor: false, foto: Date.now() + acakFoto(l.aturan), audio: {}, rekSrc: {}, lihat: 0 };
+  if (sim && sim.rev > X.rev) { X.j = sim.j; X.rev = sim.rev; X.putar = sim.putar; X.kotor = true; }
+  X.bagian = [...new Set(l.soal.map(s => s.bagian))]; terakhir = null;
+  $('kamera').className = ''; $('menu').hidden = $('kaki').hidden = true;
+  vM.innerHTML = `<div id="atas"><div><div id="jam" role="timer"></div><small id="info1"></small></div></div><div id="pes"></div><div class="tabs" id="bagT"></div><div id="isiS" class="list"></div><div class="row"><button class="btn" data-a="mundur" id="bM">Sebelumnya</button><button class="btn p" data-a="maju" id="bJ">Bagian berikutnya</button><button class="btn" data-a="pesan">Kirim pesan ke pengajar</button></div><div class="tirai" id="tirai" hidden><h2>Kamera terputus</h2><p>Soal ditutup sampai kameramu menyala lagi. Waktu tetap berjalan.</p><p id="tst" role="status"></p><button class="btn p" data-a="sambung">Sambungkan sekarang</button></div>`;
+  K.kab = kabarKamera; pasang(vM, AK);
+  try { if (!D && document.documentElement.requestFullscreen && !iOS) { X.penuh = true; document.documentElement.requestFullscreen().catch(() => { X && (X.penuh = false); }); } } catch (e) {}
+  gambarB(); clearInterval(mulaiLembar.t); mulaiLembar.t = setInterval(detak, 1000); X.denyut = Date.now() + 1500; detak(); scrollTo(0, 0);
+}
+const acakFoto = a => (a.foto_min + Math.random() * (a.foto_maks - a.foto_min)) * 60000;
+function kabarKamera(t, buruk) {
+  if (!X || !$('tirai')) return; $('tst').textContent = t; const perlu = X.l.aturan.video === 'ya' || X.l.aturan.foto === 'ya', tutup = perlu && !K.hidup && !X.merekam;
+  if (tutup && $('tirai').hidden) { X.putus = Date.now(); X.kej.push({ j: 'kamera_mati' }); X.denyut = 0; }
+  if (!tutup && !$('tirai').hidden) { X.kej.push({ j: 'kamera_nyala', d: Math.round((Date.now() - (X.putus || Date.now())) / 1000) }); X.denyut = 0; }
+  $('tirai').hidden = !tutup;
+}
+const jwb = s => s.tipe === 'bicara' ? X.rek.has(s.id) : X.j[s.id] != null;
+function gambarB() {
+  const g = X.bagian[X.bag], l = X.l.soal.filter(s => s.bagian === g); let nb = '', no = X.l.soal.indexOf(l[0]);
+  $('bagT').innerHTML = X.bagian.map((b, i) => { const a = X.l.soal.filter(s => s.bagian === b); return `<button class="btn" data-a="bag" data-i="${i}" aria-pressed="${i === X.bag}">${esc(b)} ${a.filter(jwb).length}/${a.length}</button>`; }).join('');
+  $('isiS').innerHTML = l.map(s => { let h = ''; if (s.bacaan && s.bacaan !== nb) { nb = s.bacaan; h = `<div class="baca" lang="ja">${esc(s.bacaan)}</div>`; } no++; return h + `<section class="soal" id="s-${esc(s.id)}">${isiSoal(s, no)}</section>`; }).join('');
+  $('bM').hidden = !X.bag; $('bJ').textContent = X.bag < X.bagian.length - 1 ? 'Bagian berikutnya' : 'Kumpulkan ujian'; info();
+}
+function isiSoal(s, no) {
+  let h = `<div><b>${no}.</b> ${esc(s.perintah)}</div>`; if (s.soal) h += `<div class="jp" ${s.tipe === 'susun' ? '' : 'lang="ja"'}>${esc(s.soal)}</div>`;
+  if (s.audio || s.suara) { const sisa = X.l.aturan.dengar - (X.putar[s.id] || 0); h += `<div class="row"><button class="btn" data-a="putar" data-id="${esc(s.id)}" ${sisa > 0 ? '' : 'disabled'}>Putar suara</button><small>${sisa > 0 ? 'Bisa diputar ' + sisa + ' kali lagi' : 'Sudah tidak bisa diputar lagi'}</small></div>`; }
+  if (s.tipe === 'pilih') h += `<div class="pil" role="radiogroup">${s.pilihan.map((p, i) => `<label><input type="radio" name="r-${esc(s.id)}" data-j="${esc(s.id)}" value="${i}" ${X.j[s.id] === i ? 'checked' : ''}><span>${esc(p)}</span></label>`).join('')}</div>`;
+  if (s.tipe === 'susun') { const a = X.susun?.[s.id] || X.j[s.id] || []; h += `<div class="pot jalur" lang="ja" aria-label="Susunanmu">${a.map((i, k) => `<button class="btn" data-a="cabut" data-id="${esc(s.id)}" data-k="${k}">${esc(s.pilihan[i])}</button>`).join('') || '<small lang="id">Tekan potongan kata di bawah sesuai urutannya.</small>'}</div><div class="pot" lang="ja">${s.pilihan.map((p, i) => a.includes(i) ? '' : `<button class="btn" data-a="taruh" data-id="${esc(s.id)}" data-i="${i}">${esc(p)}</button>`).join('')}</div>`; }
+  if (s.tipe === 'bicara') h += X.merekam === s.id ? `<div class="row"><span class="rek"></span><b id="rekS" role="status"></b><button class="btn p" data-a="henti">Selesai merekam</button></div>` : `<div class="row"><button class="btn ${X.rek.has(s.id) ? '' : 'p'}" data-a="rekam" data-id="${esc(s.id)}">${X.rek.has(s.id) ? 'Rekam ulang' : 'Mulai merekam'}</button><small>${X.rek.has(s.id) ? 'Rekaman tersimpan. Merekam ulang menggantikan yang lama.' : 'Paling lama ' + s.detik + ' detik'}</small></div>${X.rekSrc[s.id] ? `<audio controls src="${X.rekSrc[s.id]}"></audio>` : ''}`;
+  return h;
+}
+const soalX = id => X.l.soal.find(s => s.id === id);
+function segarS(id) { const e = $('s-' + id); if (e) e.innerHTML = isiSoal(soalX(id), X.l.soal.findIndex(s => s.id === id) + 1); const a = X.bagian.map(b => X.l.soal.filter(s => s.bagian === b)); [...$('bagT').children].forEach((b, i) => { b.textContent = X.bagian[i] + ' ' + a[i].filter(jwb).length + '/' + a[i].length; }); info(); }
+function berubah() { X.rev++; X.kotor = true; ls('uj_' + X.l.id, JSON.stringify({ rev: X.rev, j: X.j, putar: X.putar })); }
+function info() { const n = X.l.soal.filter(jwb).length; $('info1').textContent = `Terjawab ${n} dari ${X.l.soal.length}` + (X.langgar ? `. Keluar halaman ${X.langgar} dari ${X.l.aturan.langgar}` : ''); }
+vM.onchange = e => { const id = e.target.dataset.j; if (!id || !X) return; X.j[id] = +e.target.value; berubah(); const f = e.target.value; segarS(id); const r = document.querySelector(`#s-${CSS.escape(id)} input[value="${f}"]`); if (r) r.focus({ preventScroll: true }); };
+const AK = {
+  bag: d => { if (X.merekam) return toast('Selesaikan rekamannya dulu.'); X.bag = +d.i; gambarB(); scrollTo(0, 0); }, mundur: () => AK.bag({ i: X.bag - 1 }), maju: () => X.bag < X.bagian.length - 1 ? AK.bag({ i: X.bag + 1 }) : kumpul(),
+  taruh: d => { const m = X.susun || (X.susun = {}), a = [...(m[d.id] || X.j[d.id] || []), +d.i]; m[d.id] = a; if (a.length === soalX(d.id).pilihan.length) X.j[d.id] = a; else delete X.j[d.id]; berubah(); segarS(d.id); },
+  cabut: d => { const m = X.susun || (X.susun = {}), a = [...(m[d.id] || X.j[d.id] || [])]; a.splice(+d.k, 1); m[d.id] = a; delete X.j[d.id]; berubah(); segarS(d.id); },
+  putar: async d => {
+    const s = soalX(d.id); if (X.bunyi || X.merekam || (X.putar[d.id] || 0) >= X.l.aturan.dengar) return; X.bunyi = true;
+    try { let src = ''; if (s.audio) { const a = X.audio[d.id] || (X.audio[d.id] = await api('u_audio', { sesi, percobaan: X.l.id, soal: d.id })); src = kePutar(a.data, a.mime); } await (s.audio ? putarAudio(src) : ucap(s.suara)); if (X) { X.putar[d.id] = (X.putar[d.id] || 0) + 1; berubah(); } } finally { if (X) { X.bunyi = false; segarS(d.id); } }
+  },
+  rekam: async d => {
+    if (X.merekam || X.bunyi) return; const s = soalX(d.id), x = X; let r; x.merekam = d.id;
+    try { r = await rekam(s.detik, n => { const e = $('rekS'); if (e) e.textContent = 'Merekam, sisa ' + n + ' detik'; }); } catch (e) { if (!D) { x.merekam = null; throw new Error(izinMik(e)); } r = { stop() {}, selesai: Promise.resolve(null) }; }
+    x.henti = r.stop; segarS(d.id); const blob = await r.selesai; let data, mime = 'audio/wav';
+    if (!X || X !== x) return; try { if (blob) { data = await keB64(blob); mime = blob.type; } else { data = D.nada; toast('Mikrofon tidak tersedia di sini, jadi contoh ini memakai nada.'); } await api('u_rekam', { sesi, percobaan: X.l.id, soal: d.id, data }); X.rek.add(d.id); X.rekSrc[d.id] = kePutar(data, mime.split(';')[0]); } finally { if (X) { X.merekam = null; segarS(d.id); kabarKamera($('tst').textContent); } }
+  },
+  henti: () => { if (X.henti) X.henti(); },
+  pesan: async () => { const t = await isian('Pesan ke pengajar', 'Tulis pesanmu', ''); if (t && X) { X.pesan = (await api('u_balas', { sesi, percobaan: X.l.id, teks: t })).pesan; toast('Pesan terkirim.'); } },
+  tutupP: () => { X.lihat = X.pesan.length; gambarPesan(); },
+  sambung: () => { const a = X.l.aturan, s = X.l.siaran; K.padam(); return K.nyala(0, s, a); }
+};
+function gambarPesan() { const p = X.pesan.slice(X.lihat).filter(x => x[1] === 's'); $('pes').innerHTML = p.length ? `<div class="pesan" role="alert"><b>Pesan dari pengajar</b>${p.map(x => `<div>${esc(x[2])}</div>`).join('')}<button class="btn" style="color:inherit;border-color:currentColor;margin-top:8px" data-a="tutupP">Sudah dibaca</button></div>` : ''; }
+async function denyut() {
+  if (!X || X.kirim || X.butuhMasuk) return; X.kirim = true; X.denyut = Date.now() + 25000; const x = X, kej = x.kej.splice(0, 10), rev = x.rev;
+  try {
+    const r = await api('u_denyut', { sesi, percobaan: x.l.id, kejadian: kej, kamera: K.hidup, video: K.hidup, nomor: x.bag + 1, ...(x.kotor ? { rev, jawaban: x.j, putar: x.putar } : {}) }); if (X !== x) return;
+    if (r.tutup) return selesaiX(null, r.alasan); if (x.rev === rev) x.kotor = false; x.usai = Date.now() + r.sisa; x.langgar = r.langgar; if (r.pesan.length !== x.pesan.length) { x.pesan = r.pesan; } gambarPesan(); info(); if (x.putusNet) { x.putusNet = false; toast('Tersambung lagi. Jawabanmu tersimpan.'); }
+  } catch (e) {
+    x.kej.unshift(...kej); if (X !== x) return;
+    if (e.message === 'PINDAH') { K.padam(); X = null; clearInterval(mulaiLembar.t); buka(); vM.innerHTML = '<div class="box"><h2>Ujian dibuka di perangkat lain</h2><p>Lanjutkan di perangkat itu, atau muat ulang halaman ini untuk melanjutkan di sini.</p></div>'; }
+    else if (e.message === 'SESI') masukLagi(); else { x.denyut = Date.now() + 8000; if (!x.putusNet) { x.putusNet = true; toast('Koneksi terputus. Jawabanmu tersimpan di HP dan dikirim lagi nanti.'); } }
+  } finally { x.kirim = false; }
+}
+async function masukLagi() { X.butuhMasuk = true; const x = X, w = await isian('Sesi berakhir', 'Masukkan nomor WhatsApp-mu untuk melanjutkan', '', 'tel'); try { const id = await isian('Sesi berakhir', 'Masukkan nomor pendaftaranmu', 'SN-'); const r = await api('u_masuk', { id, hp: w }); sesi = r.sesi; ss('uj_s', sesi); await api('u_lanjut', { sesi, percobaan: x.l.id }); } catch (e) { toast(e.message); } x.butuhMasuk = false; x.denyut = 0; }
+function detak() {
+  if (!X) return clearInterval(mulaiLembar.t); const s = X.usai - Date.now(); $('jam').textContent = jam(s); $('jam').className = s < 300000 ? 'sempit' : '';
+  if (s <= 0 && !X.kumpul) return kirimSelesai(); if (Date.now() >= X.denyut) denyut();
+  if (document.documentElement.classList.contains('translated-ltr') && !X.terj) { X.terj = true; X.kej.push({ j: 'terjemah' }); toast('Matikan terjemahan otomatis.'); }
+  if (X.l.aturan.foto === 'ya' && Date.now() >= X.foto && !document.hidden) { X.foto = Date.now() + acakFoto(X.l.aturan); const f = K.foto(); if (f) api('u_foto', { sesi, percobaan: X.l.id, data: f }).catch(() => {}); else if (!X.fgagal) { X.fgagal = true; X.kej.push({ j: 'foto_gagal' }); } }
+}
+document.addEventListener('visibilitychange', () => { if (!X) return; if (document.hidden) X.pergi = Date.now(); else if (X.pergi) { const d = Math.round((Date.now() - X.pergi) / 1000); X.pergi = 0; if (d >= X.l.aturan.tenggang) { X.kej.push({ j: 'keluar', d }); X.denyut = 0; toast(`Kamu keluar dari halaman ujian ${d} detik. Ini dicatat.`); denyut(); } } });
+document.addEventListener('fullscreenchange', () => { if (X && X.penuh && !document.fullscreenElement) { X.kej.push({ j: 'layar' }); X.penuh = false; } });
+addEventListener('beforeunload', e => { if (X && !D) { e.preventDefault(); e.returnValue = ''; } });
+async function kumpul() { if (X.merekam) return toast('Selesaikan rekamannya dulu.'); const k = X.l.soal.filter(s => !jwb(s)).length; if (await tanya('Kumpulkan ujian?', k ? `Masih ada ${k} soal yang belum dijawab. Setelah dikumpulkan, jawaban tidak bisa diubah.` : 'Semua soal sudah dijawab. Setelah dikumpulkan, jawaban tidak bisa diubah.', 'Kumpulkan')) await kirimSelesai(); }
+async function kirimSelesai() {
+  if (!X || X.kumpul) return; const x = X; x.kumpul = true; if (x.merekam && x.henti) { x.henti(); await new Promise(s => setTimeout(s, 1500)); }
+  try { const r = await api('u_selesai', { sesi, percobaan: x.l.id, rev: x.rev + 1, jawaban: x.j, putar: x.putar }); selesaiX(r.hasil); } catch (e) { if (e.message === 'SESI') { await masukLagi(); } else toast('Belum terkirim. Mencoba lagi.'); setTimeout(() => { if (X === x) { x.kumpul = false; if (x.usai > Date.now()) toast('Tekan Kumpulkan sekali lagi.'); } }, 5000); }
+}
+function buka() { $('menu').hidden = $('kaki').hidden = false; try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} }
+function selesaiX(h, alasan) {
+  const id = X.l.id; X = null; clearInterval(mulaiLembar.t); K.padam(); ls('uj_' + id, null); buka(); scrollTo(0, 0); if ('speechSynthesis' in window) speechSynthesis.cancel(); if ($('dlg').open) $('dlg').close();
+  const a = (h && h.alasan) || alasan || ''; vM.innerHTML = `<h1>Ujian selesai</h1><div class="box"><p>${a && a !== 'Dikumpulkan' ? esc(a) + '. ' : ''}Jawabanmu sudah tersimpan dan kamera sudah dimatikan.</p>${h && h.status === 'selesai' ? `<p><b>Nilai akhir ${h.total}, ${h.lulus ? 'lulus' : 'belum lulus'}.</b></p>` : '<p>Nilai akhir muncul setelah pengajar menilai jawaban bercakapmu.</p>'}<div><button class="btn p" data-a="pulang">Kembali ke daftar ujian</button></div></div>`; pasang(vM, { pulang: muatM });
+}
+
+/* ================= LATIHAN ================= */
+const vL = $('vLatihan'); let L = null, LT = 'choukai', LJ = {}, LK = 0, LR = {}, LP = 0;
+async function muatL() { if (!L) { try { L = window.LATIHAN || await (await fetch('latihan.json')).json(); } catch (e) { vL.innerHTML = '<h1>Latihan</h1><p class="box">Latihan belum bisa dimuat. Muat ulang halaman ini.</p>'; return; } } gambarL(); }
+function gambarL() {
+  const p = L.paket[LP]; let h = `<h1>Latihan ${LT === 'choukai' ? 'mendengar' : 'bercakap'}</h1><p>${esc(p.nama)}. Bebas diulang, tanpa kamera dan tanpa nilai.</p>${L.paket.length > 1 ? `<label>Pilih bab<select id="lP">${L.paket.map((x, i) => `<option value="${i}" ${i === LP ? 'selected' : ''}>${esc(x.nama)}</option>`).join('')}</select></label>` : ''}<div class="tabs"><button class="btn" data-a="t" data-t="choukai" aria-pressed="${LT === 'choukai'}">Mendengar (choukai)</button><button class="btn" data-a="t" data-t="kaiwa" aria-pressed="${LT === 'kaiwa'}">Bercakap (kaiwa)</button></div>`;
+  if (LT === 'choukai') h += `<div class="list">${p.choukai.map((q, i) => { const j = LJ[i]; return `<section class="soal"><div class="row"><b>${i + 1}. ${esc(q.tanya)}</b><small>Bab ${q.bab}</small></div><div class="row"><button class="btn p" data-a="put" data-i="${i}">Putar</button><button class="btn" data-a="put" data-i="${i}" data-l="1">Putar pelan</button></div><div class="row">${q.pilihan.map((x, k) => `<button class="btn" data-a="jwb" data-i="${i}" data-k="${k}" aria-pressed="${j === k}">${esc(x)}</button>`).join('')}</div>${j == null ? '' : `<div class="org"><div>${j === q.benar ? chip('Benar', 'g') : chip('Belum tepat', 'r') + ' Jawabannya: ' + esc(q.pilihan[q.benar])}</div><div class="jp" lang="ja">${esc(q.suara)}</div><small>${esc(q.arti)}</small></div>`}</section>`; }).join('')}</div>`;
+  else { const k = p.kaiwa[LK]; h += `<label>Percakapan<select id="kP">${p.kaiwa.map((x, i) => `<option value="${i}" ${i === LK ? 'selected' : ''}>Bab ${x.bab}: ${esc(x.judul)}</option>`).join('')}</select></label><p class="mute">Rekaman latihan hanya ada di HP-mu dan hilang saat halaman ditutup.</p><div class="list">${k.giliran.map((g, i) => { const id = LK + '-' + i, r = LR[id] || {}; return `<section class="soal"><div class="jp" lang="ja">${esc(g.suara)}</div><small>${esc(g.arti)}</small><div><button class="btn" data-a="put" data-g="${i}">Dengarkan</button></div><b>Giliranmu: ${esc(g.tugas)}</b>${r.jalan ? `<div class="row"><span class="rek"></span><b id="lS"></b><button class="btn p" data-a="lh">Selesai</button></div>` : `<div class="row"><button class="btn p" data-a="lr" data-i="${i}">${r.src ? 'Rekam ulang' : 'Rekam jawabanku'}</button><button class="btn" data-a="lc" data-i="${i}">${r.buka ? 'Tutup contoh' : 'Lihat contoh jawaban'}</button></div>`}${r.src ? `<audio controls src="${r.src}"></audio>` : ''}${r.buka ? `<div class="org"><div class="jp" lang="ja">${esc(g.contoh)}</div><div><button class="btn" data-a="put" data-c="${i}">Dengarkan contoh</button></div></div>` : ''}</section>`; }).join('')}</div>`; }
+  vL.innerHTML = h; if ($('lP')) $('lP').onchange = e => { if (muatL.stop) muatL.stop(); LP = +e.target.value; LJ = {}; LK = 0; LR = {}; gambarL(); };
+  if ($('kP')) $('kP').onchange = e => { LK = +e.target.value; gambarL(); };
+  pasang(vL, { t: d => { LT = d.t; gambarL(); }, put: d => { const k = p.kaiwa[LK]; return ucap((d.g != null ? k.giliran[d.g].suara : d.c != null ? k.giliran[d.c].contoh.replace(/（なまえ）/g, 'わたし') : p.choukai[d.i].suara).split('／')[0], d.l ? .6 : .85); }, jwb: d => { LJ[d.i] = +d.k; gambarL(); }, lc: d => { const r = LR[LK + '-' + d.i] || (LR[LK + '-' + d.i] = {}); r.buka = !r.buka; gambarL(); }, lh: () => { if (muatL.stop) muatL.stop(); },
+    lr: async d => { if (muatL.stop) return; const r = LR[LK + '-' + d.i] || (LR[LK + '-' + d.i] = {}); let m; try { m = await rekam(30, n => { const e = $('lS'); if (e) e.textContent = 'Merekam, sisa ' + n + ' detik'; }); } catch (e) { throw new Error(izinMik(e)); } muatL.stop = m.stop; r.jalan = true; gambarL(); const b = await m.selesai; muatL.stop = null; r.jalan = false; if (r.src) URL.revokeObjectURL(r.src); r.src = URL.createObjectURL(b); gambarL(); } });
+}
+
+/* ================= PENGAJAR ================= */
+const vP = $('vPengajar'); let tok = ss('kj_t'), P = null, tabP = 'pantau', ubin = {}, SO = null, uSoal = '', RI = null;
+const ap = async (a, b = {}) => api(a, { ...b, token: tok });
+function gambarP() {
+  hentiPantau();
+  if (!D && !API_URL) { vP.innerHTML = '<h1>Halaman pengajar</h1><p class="box">Halaman ini aktif setelah web tersambung ke Google Sheet pengajar.</p>'; return; }
+  if (!tok || !P) {
+    vP.innerHTML = `<h1>Halaman pengajar</h1><form class="box" id="fP"><label>Kata sandi pengelola<input id="pS" type="password" autocomplete="current-password" required></label><small>Sama dengan kata sandi panel pendaftaran.${D ? ' Kata sandi versi contoh: contoh123' : ''}</small><p class="err" role="alert" hidden></p><div><button class="btn p">Masuk</button></div></form>`; if (D) $('pS').value = 'contoh123';
+    kirimForm($('fP'), async () => { tok = (await api('masuk', { sandi: $('pS').value })).token; ss('kj_t', tok); P = await ap('up_data'); gambarP(); }); return;
+  }
+  const n = P.hasil.filter(h => h.status === 'periksa').length;
+  vP.innerHTML = `<h1>Halaman pengajar</h1><div class="tabs">${[['pantau', 'Pantau'], ['hasil', 'Hasil' + (n ? ` (${n} perlu dinilai)` : '')], ['ujian', 'Ujian dan soal'], ['murid', 'Murid'], ['aturan', 'Aturan']].map(t => `<button class="btn" data-a="tab" data-t="${t[0]}" aria-pressed="${t[0] === tabP}">${t[1]}</button>`).join('')}</div>${P.aturan.disimpan !== 'ya' ? `<p class="pesan">Aturannya masih usulan. ${D ? 'Di web aslinya, ujian' : 'Ujian'} baru bisa dibuka setelah kamu memeriksa dan menyimpan tab Aturan.</p>` : ''}<div id="pI" class="list"></div>`;
+  pasang(vP, AP); ({ pantau: tPantau, hasil: tHasil, ujian: tUjian, murid: tMurid, aturan: tAturan })[tabP]();
+}
+async function muatP() { if (tok) { try { P = await ap('up_data'); } catch (e) { tok = P = null; ss('kj_t', null); } } gambarP(); }
+/* pantau: ubin dibuat sekali supaya videonya tidak terputus saat data disegarkan */
+function hentiPantau() { clearInterval(tPantau.t); ubin = {}; }
+function tPantau() { $('pI').innerHTML = `<p class="mute">Video tampil langsung dan tidak direkam.${D ? ' Di versi contoh, videonya diganti gambar.' : ''}</p><div class="row"><button class="btn" data-a="semua">Pesan ke semua</button><button class="btn" data-a="segar">Segarkan</button></div><p id="pK" class="box">Memuat…</p><div class="kls" id="pU"></div>`; const s = () => { if (!document.hidden && rute() === 'pengajar' && $('pU')) return ap('up_pantau').then(gambarU).catch(galat); }; s(); tPantau.t = setInterval(s, D ? 4000 : 12000); }
+function urlLihat(s, dengar) { return VDO + '/?' + new URLSearchParams({ view: s.id, password: s.sandi, cleanoutput: '', bitrate: '400', ...(dengar && s.suara === 'ya' ? {} : { noaudio: '' }) }); }
+function videoU(u, a) {
+  const v = u.el.querySelector('.v'); v.innerHTML = '';
+  if (!a.siaran) { v.innerHTML = '<div style="display:grid;place-items:center;color:#fff">Tanpa video</div>'; return; }
+  if (D) { if (X && X.l.id === a.id && K.st) { const e = document.createElement('video'); e.muted = e.autoplay = e.playsInline = true; e.srcObject = K.st; v.append(e); } else v.innerHTML = wajah; return; }
+  const i = document.createElement('iframe'); i.title = 'Video ' + a.nama; i.allow = 'autoplay; fullscreen'; i.src = urlLihat(a.siaran, u.dengar); v.append(i);
+}
+function gambarU(r) {
+  const w = $('pU'); if (!w) return; $('pK').hidden = r.aktif.length > 0; $('pK').textContent = 'Belum ada murid yang sedang ujian.';
+  Object.keys(ubin).forEach(id => { if (!r.aktif.some(a => a.id === id)) { ubin[id].el.remove(); delete ubin[id]; } });
+  r.aktif.forEach(a => {
+    let u = ubin[a.id]; if (!u) { u = ubin[a.id] = { el: document.createElement('section') }; u.el.className = 'org ubin'; u.el.innerHTML = `<div class="v"></div><div class="b"><div class="i"></div><div class="row"><button class="btn" data-a="pes" data-id="${esc(a.id)}">Pesan</button>${a.siaran && a.siaran.suara === 'ya' ? `<button class="btn" data-a="dgr" data-id="${esc(a.id)}" aria-pressed="false">Dengar</button>` : ''}<button class="btn" data-a="bsr" data-id="${esc(a.id)}">Perbesar</button><button class="btn" data-a="vid" data-id="${esc(a.id)}">Muat ulang video</button><button class="btn" data-a="wkt" data-id="${esc(a.id)}">Tambah waktu</button><button class="btn d" data-a="akh" data-id="${esc(a.id)}">Akhiri</button></div></div>`; w.append(u.el); u.a = a; videoU(u, a); }
+    u.a = a; const lama = a.denyut != null && a.denyut > 70, st = a.status === 'siap' ? chip('Menyiapkan kamera', 'y') : lama ? chip(`Tidak ada kabar ${a.denyut} detik`, 'r') : a.kamera === false ? chip('Kamera mati', 'r') : a.denyut == null ? chip('Baru mulai', 'y') : chip('Mengerjakan', 'g');
+    u.el.classList.toggle('x', lama || a.kamera === false || a.langgar > 0);
+    u.el.querySelector('.i').innerHTML = `<h3>${esc(a.nama)}</h3><div>${esc(a.ujian)}</div><div class="row">${st}${a.langgar ? chip(`Keluar ${a.langgar} dari ${a.maks}`, 'r') : ''}</div>${a.status === 'jalan' ? `<div>Sisa ${jam(a.sisa)}, terjawab ${a.isi} dari ${a.jumlah}</div>` : ''}${a.pesan.slice(-2).map(p => `<div><b>${p[1] === 'm' ? 'Murid' : 'Kamu'}:</b> ${esc(p[2])}</div>`).join('')}${a.log.length ? `<small>${a.log.slice(-3).map(l => esc(l[0] + ' ' + l[1] + (l[2] ? ' (' + l[2] + ')' : ''))).join('<br>')}</small>` : ''}`;
+  });
+}
+const kali = (n, s) => n == null ? '' : n + ' ' + s;
+function tHasil() {
+  if (RI) return gambarRI();
+  $('pI').innerHTML = P.hasil.length ? P.hasil.map(h => `<section class="org"><div class="top"><h3>${esc(h.nama)}</h3><small>${esc(h.waktu)}</small></div><div>${esc(h.nama_ujian)}</div><div class="row">${h.status === 'jalan' ? chip('Sedang ujian', 'y') : h.status === 'periksa' ? chip('Bercakap perlu dinilai', 'y') : chip(`Nilai ${h.total}, ${h.lulus === 'ya' ? 'lulus' : 'belum lulus'}`, h.lulus === 'ya' ? 'g' : 'r')}${h.langgar ? chip(`Keluar halaman ${h.langgar} kali`, 'r') : ''}</div>${h.status === 'jalan' ? '' : `<small>${Object.entries(h.nilai).map(([k, v]) => esc(k) + ' ' + v).join(', ')}${h.alasan && h.alasan !== 'Dikumpulkan' ? '. ' + esc(h.alasan) : ''}</small><div class="row"><button class="btn p" data-a="rinci" data-id="${esc(h.id)}">${h.status === 'periksa' ? 'Nilai bercakap' : 'Lihat rincian'}</button><button class="btn" data-a="rapor" data-id="${esc(h.murid)}">Ke laporan belajar</button></div>`}</section>`).join('') : '<p class="box">Belum ada hasil ujian.</p>';
+}
+const RUB = ['Tidak menjawab', 'Sulit dipahami', 'Dipahami, banyak salah', 'Jelas, sedikit salah', 'Lancar dan tepat'];
+function gambarRI() {
+  const r = RI, h = P.hasil.find(x => x.id === r.id) || {}, sk = (id, v, lang) => `<form class="row" data-f="${esc(id)}" style="align-items:end">${lang ? `<label style="flex:0 1 120px">Nilai 0 sampai 100<input name="skor" type="number" min="0" max="100" value="${v ? v.skor ?? '' : ''}" required></label>` : `<label style="flex:1 1 200px">Nilai<select name="skor" required><option value="">Pilih</option>${RUB.map((x, i) => `<option value="${i}" ${v && v.skor === i ? 'selected' : ''}>${i}: ${x}</option>`).join('')}</select></label>`}<label style="flex:2 1 200px">Catatan (boleh kosong)<input name="cat" maxlength="200" value="${esc(v ? v.cat : '')}"></label><button class="btn p">Simpan nilai</button></form>`;
+  $('pI').innerHTML = `<div><button class="btn" data-a="kembali">Kembali ke hasil</button></div><div class="top"><h2>${esc(h.nama)}</h2>${h.status === 'selesai' ? chip(`Nilai ${h.total}, ${h.lulus === 'ya' ? 'lulus' : 'belum lulus'}`, h.lulus === 'ya' ? 'g' : 'r') : chip('Bercakap perlu dinilai', 'y')}</div>
+  ${r.langsung ? `<section class="org"><h3>Bercakap, diuji langsung</h3>${sk('langsung', r.langsung, 1)}</section>` : ''}${r.soal.filter(s => s.tipe === 'bicara').map(s => `<section class="org"><h3>Bercakap</h3><p>${esc(s.perintah)}</p>${s.suara ? `<div class="jp" lang="ja">${esc(s.suara)}</div>` : ''}${s.berkas ? `<div data-m="${esc(s.berkas)}"><button class="btn" data-a="muatR" data-id="${esc(s.berkas)}">Dengarkan rekaman</button></div>` : '<small>Rekamannya tidak ada, atau sudah dihapus karena lewat masa simpan.</small>'}${sk(s.id, s.nilai)}</section>`).join('')}
+  <details class="org"><summary>Foto pengawasan (${r.foto.length})</summary>${r.foto.length ? `<div class="foto">${r.foto.map(f => `<div data-m="${esc(f.id)}"><button class="btn" data-a="muatF" data-id="${esc(f.id)}">Foto ${esc(f.waktu)}</button></div>`).join('')}</div>` : 'Tidak ada foto.'}</details>
+  <details class="org"><summary>Catatan pengawasan (${r.log.length})</summary><table>${r.log.map(l => `<tr><td>${esc(l[0])}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td></tr>`).join('')}</table></details>
+  <details class="org"><summary>Jawaban (${r.soal.filter(s => s.benar).length} benar dari ${r.soal.filter(s => s.tipe !== 'bicara').length})</summary><table>${r.soal.filter(s => s.tipe !== 'bicara').map(s => `<tr><td>${s.benar ? chip('Benar', 'g') : chip('Salah', 'r')}</td><td>${esc(s.soal || s.suara || s.perintah)}<br><small>Jawaban: ${esc(s.jawab || 'kosong')}${s.benar ? '' : '. Kunci: ' + esc(s.kunci)}</small></td></tr>`).join('')}</table></details>
+  <details class="org"><summary>Persetujuan murid</summary><small>${esc(r.izin.waktu)}${r.izin.wali ? ', wali: ' + esc(r.izin.wali) : ''}</small><p class="pre">${esc(r.izin.isi)}</p></details>
+  <div class="row"><button class="btn" data-a="bk" data-id="${esc(r.id)}">Hapus foto dan rekaman</button><button class="btn d" data-a="hps" data-id="${esc(r.id)}">Hapus hasil ini</button></div>`;
+  $('pI').querySelectorAll('[data-f]').forEach(f => { f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; try { const x = await ap('up_nilai', { id: r.id, soal: f.dataset.f, skor: f.elements.skor.value, cat: f.elements.cat.value }); RI = x.rinci; P = x; toast('Nilai tersimpan.'); gambarRI(); } catch (x) { galat(x); b.disabled = false; } }; });
+}
+function tUjian() {
+  if (uSoal) return tSoal();
+  $('pI').innerHTML = P.ujian.map(u => { const n = Object.values(u.soal).reduce((a, b) => a + b, 0); return `<section class="org"><div class="top"><h3>${esc(u.nama)}</h3>${u.contoh ? chip('Contoh susunan', 'y') : u.status === 'buka' ? chip('Dibuka', 'g') : n ? chip('Tertutup') : chip('Belum ada soal')}</div><small>${n ? n + ' soal: ' + Object.entries(u.soal).map(([k, v]) => esc(k) + ' ' + v).join(', ') : 'Soal ditulis setelah materinya siap.'}</small>${n && !u.contoh ? `<fieldset><legend>Paket yang boleh ikut</legend><div class="row">${P.paket.map(k => `<label class="cek"><input type="checkbox" data-pk="${esc(u.id)}" value="${esc(k.id)}" ${u.paket.includes(k.id) ? 'checked' : ''}> ${esc(k.nama)}</label>`).join('')}</div></fieldset>` : ''}<div class="row">${n && !u.contoh ? `<button class="btn ${u.status === 'buka' ? '' : 'p'}" data-a="buka" data-id="${esc(u.id)}" data-s="${u.status === 'buka' ? 'tutup' : 'buka'}">${u.status === 'buka' ? 'Tutup ujian' : 'Buka ujian'}</button>` : ''}<button class="btn" data-a="soal" data-id="${esc(u.id)}">${n ? 'Lihat dan ubah soal' : 'Tambah soal'}</button>${u.contoh ? `<button class="btn" data-a="lengkap" data-id="${esc(u.id)}">Soalnya sudah lengkap</button>` : ''}</div></section>`; }).join('');
+}
+const TP = { pilih: 'Pilihan ganda', susun: 'Susun kata', bicara: 'Bercakap (rekam)' };
+function tSoal() {
+  const u = P.ujian.find(x => x.id === uSoal);
+  $('pI').innerHTML = `<div class="row"><button class="btn" data-a="kSoal">Kembali</button><button class="btn p" data-a="eSoal" data-id="">Tambah soal</button></div><h2>${esc(u.nama)}</h2><p class="mute">Bahasa Jepangnya belum diperiksa pengajar. Kunci hanya terlihat di halaman ini.</p>` + P.bagian.map(b => { const l = SO.filter(s => s.bagian === b); return l.length ? `<h3>${esc(b)}</h3>` + l.map(s => `<section class="org"><small>${TP[s.tipe]}${s.suara || s.audio ? s.audio ? ', suara rekamanmu' : ', suara Jepang dari HP' : ''}</small><div>${esc(s.perintah)}</div>${s.bacaan ? `<details><summary>Bacaan</summary><div class="baca" lang="ja">${esc(s.bacaan)}</div></details>` : ''}${s.soal ? `<div class="jp">${esc(s.soal)}</div>` : ''}${s.suara ? `<div class="jp" lang="ja">${esc(s.suara)}</div>` : ''}<div>${s.tipe === 'pilih' ? s.pilihan.map((p, i) => i + 1 === +s.kunci ? `<b>${esc(p)} ✓</b>` : esc(p)).join(', ') : s.tipe === 'susun' ? esc(s.pilihan.join(' | ')) : ''}</div><div class="row"><button class="btn" data-a="eSoal" data-id="${esc(s.id)}">Ubah</button>${s.suara || s.audio ? `<button class="btn" data-a="aSoal" data-id="${esc(s.id)}">${s.audio ? 'Ganti rekaman suara' : 'Pakai rekaman suaraku'}</button>` : ''}${s.audio ? `<button class="btn" data-a="xSuara" data-id="${esc(s.id)}">Kembali ke suara HP</button>` : ''}<button class="btn d" data-a="hSoal" data-id="${esc(s.id)}">Hapus</button></div></section>`).join('') : ''; }).join('');
+}
+function formSoal(s) {
+  const d = $('dlg'); d.innerHTML = `<form id="fS"><h2>${s.id ? 'Ubah soal' : 'Soal baru'}</h2><div class="dua"><label>Bagian<select id="qB">${P.bagian.map(b => `<option ${b === s.bagian ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></label><label>Jenis<select id="qT">${Object.entries(TP).map(([k, v]) => `<option value="${k}" ${k === s.tipe ? 'selected' : ''}>${v}</option>`).join('')}</select></label></div><label>Perintah (Indonesia)<input id="qP" maxlength="400" value="${esc(s.perintah)}"></label><label>Kalimat soal<textarea id="qS" maxlength="600">${esc(s.soal)}</textarea></label><label>Bacaan (untuk bagian Membaca)<textarea id="qC" maxlength="3000">${esc(s.bacaan)}</textarea></label><label>Teks yang diucapkan (untuk mendengar)<textarea id="qU" maxlength="600">${esc(s.suara)}</textarea></label><label>Pilihan, satu per baris. Untuk susun kata, tulis potongannya dalam urutan benar.<textarea id="qO">${esc((s.pilihan || []).join('\n'))}</textarea></label><div class="dua"><label>Nomor pilihan yang benar<input id="qK" type="number" min="1" max="8" value="${esc(s.kunci)}"></label><label>Lama merekam (detik)<input id="qD" type="number" min="5" max="120" value="${esc(s.detik)}"></label></div><p class="err" role="alert" hidden></p><div class="row"><button class="btn p">Simpan soal</button><button class="btn" type="button" onclick="this.closest('dialog').close()">Batal</button></div></form>`; d.onclose = null; d.showModal();
+  kirimForm($('fS'), async () => { SO = (await ap('up_soal_simpan', { soal: { id: s.id, ujian: uSoal, bagian: $('qB').value, tipe: $('qT').value, perintah: $('qP').value, soal: $('qS').value, bacaan: $('qC').value, suara: $('qU').value, pilihan: $('qO').value.split('\n'), kunci: $('qK').value, detik: $('qD').value } })).soal; d.close(); P = await ap('up_data'); gambarP(); toast('Soal tersimpan.'); });
+}
+function formSuara(s) {
+  const d = $('dlg'); let data = null, m = null; d.innerHTML = `<form id="fA"><h2>Rekaman suaramu</h2><div class="jp" lang="ja">${esc(s.suara)}</div><div class="row"><button class="btn p" type="button" id="aR">Mulai merekam</button><b id="aS"></b></div><label>Atau pilih berkas audio<input type="file" id="aF" accept="audio/*"></label><audio id="aP" controls hidden></audio><p class="err" role="alert" hidden></p><div class="row"><button class="btn p">Pakai suara ini</button><button class="btn" type="button" id="aB">Batal</button></div></form>`; d.onclose = () => { if (m) m.stop(); }; d.showModal(); $('aB').onclick = () => d.close();
+  const pakai = async b => { if (b.size > 4e6) return toast('Berkasnya terlalu besar. Paling besar 4 MB.'); data = await keB64(b); const a = $('aP'); if (a) { a.hidden = false; a.src = kePutar(data, b.type); } };
+  $('aR').onclick = async () => { if (m) return m.stop(); try { m = await rekam(60, n => { const e = $('aS'); if (e) e.textContent = 'Sisa ' + n + ' detik'; }); } catch (e) { return toast(izinMik(e)); } $('aR').textContent = 'Selesai merekam'; const b = await m.selesai; m = null; if ($('aR')) { $('aR').textContent = 'Rekam ulang'; $('aS').textContent = ''; } await pakai(b); }; $('aF').onchange = e => { if (e.target.files[0]) pakai(e.target.files[0]); };
+  kirimForm($('fA'), async () => { if (!data) throw new Error('Rekam atau pilih suaranya dulu.'); SO = (await ap('up_suara', { soal: s.id, ujian: uSoal, data })).soal; d.close(); gambarP(); toast('Suara tersimpan.'); });
+}
+function tMurid() {
+  const u = P.ujian.filter(x => x.status === 'buka');
+  $('pI').innerHTML = P.murid.length ? P.murid.map(m => { const k = P.paket.find(x => x.id === m.paket) || {}; return `<section class="org"><div class="top"><h3>${esc(m.nama)}</h3><small>${esc(k.nama)}</small></div>${m.anak ? `<div class="row">${m.izin_ortu ? chip('Izin orang tua dicatat ' + m.izin_tgl, 'g') : chip('Belum ada izin orang tua', 'r')}</div><small>Wali: ${esc(m.wali)}. Catat setelah kamu menghubungi walinya sendiri.</small><div><button class="btn ${m.izin_ortu ? '' : 'p'}" data-a="ortu" data-id="${esc(m.id)}" data-v="${m.izin_ortu ? 'tidak' : 'ya'}">${m.izin_ortu ? 'Cabut izin' : 'Catat izin orang tua'}</button></div>` : ''}<div class="row"><button class="btn" data-a="rapor" data-id="${esc(m.id)}">Ke laporan belajar</button>${u.filter(x => x.paket.includes(m.paket)).map(x => `<button class="btn" data-a="lagi" data-id="${esc(m.id)}" data-u="${esc(x.id)}" data-n="${esc(x.nama)}">Tambah kesempatan ${esc(x.nama)}</button>`).join('')}</div></section>`; }).join('') : '<p class="box">Belum ada murid yang diterima.</p>';
+}
+function tAturan() {
+  const a = P.aturan, us = a.disimpan === 'ya' ? '' : ' ' + chip('Usulan', 'y'), n = (k, l, x = '') => `<label><span>${l}${us}</span><input id="r_${k}" type="number" value="${esc(a[k])}" required>${x ? `<small>${x}</small>` : ''}</label>`, c = (k, l) => `<label class="cek"><input type="checkbox" id="r_${k}" ${a[k] === 'ya' ? 'checked' : ''}> <span>${l}</span></label>`;
+  $('pI').innerHTML = `<form id="fR" class="list"><section class="box"><h2>Nilai dan waktu</h2><div class="dua">${n('menit_bab', 'Ujian 4 bab (menit)')}${n('menit_lulus', 'Ujian kelulusan (menit)')}${n('lulus', 'Batas lulus')}${n('kesempatan', 'Kesempatan per ujian')}${n('dengar', 'Audio bisa diputar (kali)')}${n('bobot_lulus', 'Porsi ujian kelulusan di laporan (%)')}</div><label><span>Bobot tiap bagian, jumlah 100${us}</span><textarea id="r_bobot" rows="5" style="min-height:150px">${esc(a.bobot)}</textarea></label><label>Bagian bercakap<select id="r_bercakap"><option value="rekam">Murid merekam jawabannya di dalam ujian</option><option value="langsung" ${a.bercakap === 'langsung' ? 'selected' : ''}>Aku uji langsung satu per satu, nilainya kuisi sendiri</option></select></label></section>
+  <section class="box"><h2>Pengawasan</h2><div>${c('video', 'Video langsung ke halaman Pantau (lewat VDO.Ninja, tidak direkam)')}${c('suara', 'Suara murid ikut terdengar')}${c('foto', 'Foto wajah pada waktu acak')}</div><div class="dua">${n('foto_min', 'Jeda foto tercepat (menit)')}${n('foto_maks', 'Jeda foto terlama (menit)')}${n('langgar', 'Ujian berhenti setelah keluar halaman (kali)')}${n('tenggang', 'Keluar halaman dihitung setelah (detik)')}</div></section>
+  <section class="box"><h2>Penyimpanan</h2><label>Foto dan rekaman dihapus otomatis setelah (hari)<input id="r_simpan_hari" type="number" min="1" max="3650" value="${esc(a.simpan_hari)}" required><small>Kamu yang menentukan. Selama ini kosong, ujian tidak bisa dibuka.</small></label><label>Orang lain yang ikut melihat (boleh kosong)<input id="r_pengawas" maxlength="100" value="${esc(a.pengawas)}"><small>Namanya ditulis di halaman persetujuan murid.</small></label></section>
+  <p class="err" role="alert" hidden></p><div><button class="btn p">Simpan aturan</button></div><small>Aturan baru berlaku untuk ujian yang dimulai setelahnya.</small></form>`;
+  kirimForm($('fR'), async () => { const v = {}; Object.keys(a).forEach(k => { const e = $('r_' + k); if (e) v[k] = e.type === 'checkbox' ? (e.checked ? 'ya' : 'tidak') : e.value; }); P = await ap('up_aturan', { aturan: v }); toast('Aturan tersimpan.'); gambarP(); });
+}
+const isiMedia = async (d, f) => { const r = await ap('up_berkas', { id: d.id }), w = $('pI').querySelector(`[data-m="${CSS.escape(d.id)}"]`); if (w) { w.innerHTML = ''; const e = document.createElement(f ? 'img' : 'audio'); if (f) e.alt = 'Foto pengawasan'; else e.controls = true; e.src = kePutar(r.data, r.mime); w.append(e); } };
+const AP = {
+  tab: async d => { tabP = d.t; RI = null; uSoal = ''; P = await ap('up_data'); gambarP(); },
+  segar: async () => gambarU(await ap('up_pantau')),
+  semua: async () => { const t = await isian('Pesan ke semua murid', 'Isi pesan', 'Pastikan wajahmu terlihat di kamera.'); if (t) { gambarU(await ap('up_pesan', { id: 'semua', teks: t })); toast('Pesan terkirim.'); } },
+  pes: async d => { const t = await isian('Pesan ke ' + ubin[d.id].a.nama, 'Isi pesan', 'Pastikan wajahmu terlihat di kamera.'); if (t) { gambarU(await ap('up_pesan', { id: d.id, teks: t })); toast('Pesan terkirim.'); } },
+  dgr: (d, b) => { const u = ubin[d.id]; u.dengar = !u.dengar; b.setAttribute('aria-pressed', u.dengar); videoU(u, u.a); if (D) toast('Di versi contoh, suaranya tidak ada.'); },
+  bsr: d => { const v = ubin[d.id].el.querySelector('.v'); if (v.requestFullscreen) v.requestFullscreen().catch(() => toast('Layar penuh tidak tersedia di sini.')); else toast('Layar penuh tidak tersedia di sini.'); }, vid: d => videoU(ubin[d.id], ubin[d.id].a),
+  wkt: async d => { const m = await isian('Tambah waktu', 'Berapa menit?', '5', 'number'); if (m) gambarU(await ap('up_tambah', { id: d.id, menit: m })); },
+  akh: async d => { if (await tanya('Akhiri ujian ' + ubin[d.id].a.nama + '?', 'Jawaban yang sudah tersimpan langsung dinilai, dan murid tidak bisa melanjutkan.', 'Akhiri', 1)) gambarU(await ap('up_akhiri', { id: d.id })); },
+  rinci: async d => { RI = (await ap('up_lihat', { id: d.id })).rinci; gambarRI(); scrollTo(0, 0); }, kembali: () => { RI = null; gambarP(); }, muatF: d => isiMedia(d, 1), muatR: d => isiMedia(d, 0),
+  bk: async d => { if (await tanya('Hapus foto dan rekaman?', 'Berkasnya hilang untuk seterusnya. Nilainya tetap ada.', 'Hapus', 1)) { P = await ap('up_hapus_berkas', { id: d.id }); RI = (await ap('up_lihat', { id: d.id })).rinci; gambarRI(); } },
+  hps: async d => { if (await tanya('Hapus hasil ini?', 'Nilai, jawaban, foto, dan rekamannya hilang untuk seterusnya, dan kesempatan muridnya kembali.', 'Hapus', 1)) { P = await ap('up_hapus', { id: d.id }); RI = null; gambarP(); } },
+  buka: async d => { const paket = [...$('pI').querySelectorAll(`[data-pk="${CSS.escape(d.id)}"]:checked`)].map(x => x.value); P = await ap('up_ujian', { id: d.id, status: d.s, paket }); gambarP(); toast(d.s === 'buka' ? 'Ujian dibuka.' : 'Ujian ditutup.'); },
+  lengkap: async d => { if (await tanya('Soalnya sudah lengkap?', 'Setelah ini ujian kelulusannya bisa dibuka untuk murid.', 'Ya, sudah lengkap')) { P = await ap('up_ujian', { id: d.id, lengkap: true }); gambarP(); } },
+  soal: async d => { SO = (await ap('up_soal', { ujian: d.id })).soal; uSoal = d.id; gambarP(); scrollTo(0, 0); }, kSoal: () => { uSoal = ''; gambarP(); }, eSoal: d => formSoal(d.id ? SO.find(s => s.id === d.id) : { bagian: 'Kosakata', tipe: 'pilih', kunci: 1, detik: 30 }), aSoal: d => formSuara(SO.find(s => s.id === d.id)),
+  xSuara: async d => { SO = (await ap('up_suara', { soal: d.id, ujian: uSoal, data: '' })).soal; gambarP(); }, hSoal: async d => { if (await tanya('Hapus soal ini?', 'Soal yang dihapus tidak bisa dikembalikan.', 'Hapus', 1)) { SO = (await ap('up_soal_hapus', { id: d.id })).soal; P = await ap('up_data'); gambarP(); } },
+  ortu: async d => { if (d.v === 'tidak' || await tanya('Catat izin orang tua?', 'Lakukan hanya bila kamu sudah mendapat izin langsung dari wali murid ini untuk kamera dan rekaman suara.', 'Sudah, catat')) { P = await ap('up_murid', { id: d.id, izin_ortu: d.v }); gambarP(); } },
+  lagi: async d => { if (await tanya('Tambah satu kesempatan?', d.n, 'Tambah')) { P = await ap('up_murid', { id: d.id, ujian: d.u }); toast('Satu kesempatan ditambahkan.'); gambarP(); } },
+  rapor: async d => {
+    const r = (await ap('up_rapor', { murid: d.id })).rapor, m = P.murid.find(x => x.id === d.id) || {}, ada = r.komponen.some(k => k.baru != null), g = $('dlg');
+    g.innerHTML = `<form id="fL"><h2>Laporan belajar ${esc(m.nama)}</h2>${r.dipakai.length ? `<p>Dihitung dari nilai terbaik: ${r.dipakai.map(x => esc(x[0]) + ' (' + x[1] + ')').join(', ')}.</p>` : ''}<table><tr><th>Komponen</th><th>Sekarang</th><th>Dari ujian</th></tr>${r.komponen.map(k => `<tr><td>${esc(k.nama)}</td><td>${k.sekarang ?? '–'}</td><td><b>${k.baru ?? 'tetap'}</b></td></tr>`).join('')}</table>${ada ? '<small>Nilai komponen yang sama akan diganti. Kehadiran dan catatanmu tetap. Laporan yang baru dibuat belum terlihat murid sampai kamu menampilkannya di panel.</small>' : '<p>Belum ada nilai ujian yang cocok dengan komponen laporan paket ini.</p>'}<p class="err" role="alert" hidden></p><div class="row">${ada ? '<button class="btn p">Masukkan nilai</button>' : ''}<button class="btn" type="button" onclick="this.closest('dialog').close()">Tutup</button></div></form>`; g.onclose = null; g.showModal();
+    if (ada) kirimForm($('fL'), async () => { await ap('up_rapor', { murid: d.id, simpan: true, susunan: JSON.stringify(r.komponen.map(k => [k.nama, k.baru])) }); g.close(); toast('Nilai masuk ke laporan belajar.'); });
+  }
+};
+
+/* ---------- rute ---------- */
+const rute = () => ({ '#pengajar': 'pengajar', '#latihan': 'latihan' })[location.hash] || 'ujian';
+function tampil() {
+  let r = rute(); if (X && !D && r !== 'ujian') { location.hash = '#ujian'; r = 'ujian'; }
+  if (!X && r !== 'ujian' && !K.mati) K.padam();
+  document.body.classList.toggle('lain', r !== 'ujian'); $('vMurid').hidden = r !== 'ujian'; vL.hidden = r !== 'latihan'; vP.hidden = r !== 'pengajar'; $('menu').hidden = $('kaki').hidden = !!X && r === 'ujian';
+  document.querySelectorAll('[data-m]').forEach(a => { if (a.closest('nav')) a.dataset.m === r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  if (D) { $('dM').setAttribute('aria-pressed', r === 'ujian'); $('dP').setAttribute('aria-pressed', r === 'pengajar'); }
+  if (r !== 'pengajar') hentiPantau();
+  if (r === 'pengajar') muatP(); else if (r === 'latihan') muatL(); else if (!X) muatM(); scrollTo(0, 0);
+}
+addEventListener('hashchange', tampil);
+if (D) { $('demo').hidden = false; $('web').hidden = true; $('dM').onclick = () => { location.hash = '#ujian'; tampil(); }; $('dP').onclick = async () => { if (!tok) { tok = D.kirim({ action: 'masuk', sandi: 'contoh123' }).token; ss('kj_t', tok); } location.hash = '#pengajar'; tampil(); }; $('dU').onclick = () => { if (X) { X = null; K.padam(); clearInterval(mulaiLembar.t); buka(); } D.ulang(); sesi = B = tok = P = RI = null; uSoal = ''; ss('uj_s', null); ss('kj_t', null); tampil(); toast('Data contoh diulang.'); }; }
+tampil();
+}
+</script>
+</body>
+</html>
