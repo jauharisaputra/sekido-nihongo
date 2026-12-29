@@ -1,0 +1,249 @@
+{
+ "judul": "Tes penempatan singkat",
+ "status": "usulan, belum disetujui pengajar",
+ "petunjuk": "Soal makin lama makin sulit. Kosongkan kalau belum tahu, supaya paket yang disarankan pas untukmu.",
+ "penilaian": {
+  "cara": "Hitung benar per level (4 soal). Lulus = 3 benar atau lebih. Pakai aturan pertama yang cocok.",
+  "batas_benar": 3,
+  "benar": "nomor urut pilihan, mulai dari 0",
+  "aturan": [
+   {
+    "gagal": [
+     "Hiragana",
+     "Katakana"
+    ],
+    "saran": "Dasar",
+    "pesan": "Mulai dari hiragana dan katakana."
+   },
+   {
+    "gagal": [
+     "Hiragana"
+    ],
+    "saran": "Hiragana",
+    "pesan": "Katakana sudah bisa, tinggal hiragana."
+   },
+   {
+    "gagal": [
+     "Katakana"
+    ],
+    "saran": "Katakana",
+    "pesan": "Hiragana sudah bisa, tinggal katakana."
+   },
+   {
+    "gagal": [
+     "Pemula"
+    ],
+    "saran": "Pemula",
+    "alternatif": "N5",
+    "pesan": "Huruf sudah bisa. Mulai dari N5 Bab 1, lewat paket Pemula atau N5."
+   },
+   {
+    "gagal": [
+     "N5"
+    ],
+    "saran": "N5",
+    "pesan": "Bagian awal N5 sudah bisa. Lanjutkan dari sekitar Bab 11."
+   },
+   {
+    "gagal": [],
+    "saran": "N4",
+    "pesan": "Dasar N5 sudah kuat. Pengajar akan mengecek lagi sebelum N4."
+   }
+  ],
+  "catatan": "Hasil tes hanya saran. Pengajar yang memutuskan."
+ },
+ "soal": [
+  {
+   "id": "h1",
+   "level": "Hiragana",
+   "tanya": "Bagaimana membacanya? ねこ",
+   "pilihan": [
+    "nuko",
+    "neko",
+    "reko"
+   ],
+   "benar": 1,
+   "bahas": "neko: kucing."
+  },
+  {
+   "id": "h2",
+   "level": "Hiragana",
+   "tanya": "Bagaimana membacanya? さかな",
+   "pilihan": [
+    "sakana",
+    "chikana",
+    "sakata"
+   ],
+   "benar": 0,
+   "bahas": "sakana: ikan."
+  },
+  {
+   "id": "h3",
+   "level": "Hiragana",
+   "tanya": "Bagaimana membacanya? でんしゃ",
+   "pilihan": [
+    "tensha",
+    "denshiya",
+    "densha"
+   ],
+   "benar": 2,
+   "bahas": "Huruf ya kecil bergabung dengan shi: sha. densha: kereta."
+  },
+  {
+   "id": "h4",
+   "level": "Hiragana",
+   "tanya": "Mana tulisan yang benar untuk “kitte” (perangko)?",
+   "pilihan": [
+    "きて",
+    "きって",
+    "きつて"
+   ],
+   "benar": 1,
+   "bahas": "Bunyi rangkap ditulis dengan tsu kecil."
+  },
+  {
+   "id": "k1",
+   "level": "Katakana",
+   "tanya": "Bagaimana membacanya? バス",
+   "pilihan": [
+    "pasu",
+    "hasu",
+    "basu"
+   ],
+   "benar": 2,
+   "bahas": "basu: bus."
+  },
+  {
+   "id": "k2",
+   "level": "Katakana",
+   "tanya": "Bagaimana membacanya? コーヒー",
+   "pilihan": [
+    "kōhī",
+    "kohi",
+    "kōhā"
+   ],
+   "benar": 0,
+   "bahas": "Garis panjang memanjangkan bunyi. kōhī: kopi."
+  },
+  {
+   "id": "k3",
+   "level": "Katakana",
+   "tanya": "Bagaimana membacanya? シャツ",
+   "pilihan": [
+    "satsu",
+    "shatsu",
+    "shashi"
+   ],
+   "benar": 1,
+   "bahas": "shatsu: kemeja."
+  },
+  {
+   "id": "k4",
+   "level": "Katakana",
+   "tanya": "Mana tulisan yang benar untuk “terebi” (televisi)?",
+   "pilihan": [
+    "テレビ",
+    "テルビ",
+    "チレビ"
+   ],
+   "benar": 0,
+   "bahas": "te, re, bi."
+  },
+  {
+   "id": "p1",
+   "level": "Pemula",
+   "tanya": "Saya bukan pelajar. わたしは がくせい（　）。",
+   "pilihan": [
+    "です",
+    "じゃ ありません",
+    "ですか"
+   ],
+   "benar": 1,
+   "bahas": "じゃ ありません berarti bukan."
+  },
+  {
+   "id": "p2",
+   "level": "Pemula",
+   "tanya": "Kemarin saya menonton film bersama teman. きのう ともだちと えいがを（　）。",
+   "pilihan": [
+    "みます",
+    "みません",
+    "みました"
+   ],
+   "benar": 2,
+   "bahas": "Yang sudah lewat memakai ました."
+  },
+  {
+   "id": "p3",
+   "level": "Pemula",
+   "tanya": "Saya pergi ke sekolah naik bus. バスで がっこう（　）いきます。",
+   "pilihan": [
+    "へ",
+    "を",
+    "が"
+   ],
+   "benar": 0,
+   "bahas": "へ menunjukkan arah tujuan."
+  },
+  {
+   "id": "p4",
+   "level": "Pemula",
+   "tanya": "Ada kucing di atas meja. つくえの うえに ねこが（　）。",
+   "pilihan": [
+    "あります",
+    "います",
+    "です"
+   ],
+   "benar": 1,
+   "bahas": "います untuk orang dan hewan."
+  },
+  {
+   "id": "n1",
+   "level": "N5",
+   "tanya": "Mana yang lebih kamu suka, kopi atau teh? コーヒーと おちゃと、（　）が すきですか。",
+   "pilihan": [
+    "だれ",
+    "いつ",
+    "どちら"
+   ],
+   "benar": 2,
+   "bahas": "どちら untuk memilih satu dari dua."
+  },
+  {
+   "id": "n2",
+   "level": "N5",
+   "tanya": "Permisi, tolong tulis nama Anda di sini. すみません、ここに なまえを（　）ください。",
+   "pilihan": [
+    "かいて",
+    "かく",
+    "かいた"
+   ],
+   "benar": 0,
+   "bahas": "Bentuk て + ください untuk meminta tolong."
+  },
+  {
+   "id": "n3",
+   "level": "N5",
+   "tanya": "Tidak boleh memotret di sini. ここで しゃしんを とっては（　）。",
+   "pilihan": [
+    "ください",
+    "いけません",
+    "あります"
+   ],
+   "benar": 1,
+   "bahas": "ては いけません berarti tidak boleh."
+  },
+  {
+   "id": "n4",
+   "level": "N5",
+   "tanya": "Saya pernah pergi ke Jepang. わたしは にほんへ（　）ことが あります。",
+   "pilihan": [
+    "いって",
+    "いきます",
+    "いった"
+   ],
+   "benar": 2,
+   "bahas": "Bentuk た + ことが あります untuk pengalaman."
+  }
+ ]
+}

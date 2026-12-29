@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sekido Nihongo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="hal"></style>
+<meta name="description" content="Lihat paket, daftar, dan cek status pendaftaran kursus bahasa Jepang.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23d92b2b' d='M22 46a34 34 0 0 1 68 0z'/%3E%3Cpath fill='%230b7a75' d='M10 54a34 34 0 0 0 68 0z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{--bg:#fff;--ink:#063f46;--mute:#48686c;--soft:#ffeedd;--card:#fff;--line:#d9c7b6;--blue:var(--pri);--pri:#0b7a75;--mt:#d92b2b;--ml:#0b7a75;--yel:#ffcf9e;--red:#b3261e;--ok:#0f6b46;--sky1:#ffc49a;--sky2:#fff1e4;--hill1:#8fcfc4;--hill2:#0b7a75;--rail:#7b8f90;--plat:#dfe3e0;--tick:#ffeedd;--cloud:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#053238;--ink:#fff;--mute:#a9cdca;--soft:#0a4249;--card:#0d4c53;--line:#33757a;--blue:#7fd6c8;--mt:#ff6257;--ml:#7fd6c8;--red:#ffaaa2;--ok:#7fe0b4;--sky1:#04262b;--sky2:#17686a;--hill1:#14595c;--hill2:#0a4249;--rail:#4d7073;--plat:#5b7a7b;--tick:#0a4249;--cloud:#2c7f80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#053238;--ink:#fff;--mute:#a9cdca;--soft:#0a4249;--card:#0d4c53;--line:#33757a;--blue:#7fd6c8;--mt:#ff6257;--ml:#7fd6c8;--red:#ffaaa2;--ok:#7fe0b4;--sky1:#04262b;--sky2:#17686a;--hill1:#14595c;--hill2:#0a4249;--rail:#4d7073;--plat:#5b7a7b;--tick:#0a4249;--cloud:#2c7f80;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:900;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,56px)}h2{font-size:clamp(26px,4.5vw,38px)}h3{font-size:20px}
+p{margin:0}a{color:var(--blue)}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}.in{max-width:1080px;margin:auto;display:grid;gap:22px}.soft{background:var(--soft)}
+.mute{color:var(--mute)}.pre{white-space:pre-line}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:6px max(5vw,16px);background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}nav a:first-child{margin-right:auto;font-weight:900;font-size:19px;gap:6px;line-height:1.1}@media(max-width:480px){nav a:first-child{flex:1 0 100%}}
+.jp{display:block;font-weight:500;font-size:.62em;letter-spacing:.12em}
+.btn{font:inherit;font-weight:900;color:var(--ink);background:none;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.d{color:var(--red)}.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* peron */
+.hero{background:linear-gradient(var(--sky1),var(--sky2) 72%);position:relative}
+.hero .t{padding:clamp(28px,5vw,56px) max(5vw,16px) 0;max-width:1180px;margin:auto;display:grid;gap:14px;justify-items:start;color:#063f46}
+:root[data-theme=dark] .hero .t{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .t{color:#fff}}
+.hero p{font-size:18px;max-width:34em}.hero svg{display:block;width:100%;height:clamp(270px,42vw,440px);margin-top:4px}
+/* paket = stasiun */
+.saran{background:var(--soft);border-left:0;border-radius:12px;padding:12px 16px;display:grid;gap:10px;justify-items:start}.box .saran{border:2px dashed var(--blue)}.stn .ket{margin:12px 16px 0}#akontrak{min-height:320px}
+.kls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.stn{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.stn header{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:16px 16px 12px;border-bottom:10px solid var(--pri)}
+.no{border:4px solid var(--pri);border-radius:12px;background:#fff;color:#063f46;font-weight:900;line-height:1.05;text-align:center;padding:5px 8px;font-size:14px}.no b{display:block;font-size:20px}
+.stn dl,.tik dl{margin:0;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}dt{color:var(--mute)}dd{margin:0;font-weight:700}
+.stn dl{padding-bottom:0}.stn footer{margin-top:auto;padding:14px 16px 16px;display:grid;gap:10px}
+.jl{background:var(--soft);border-radius:12px;padding:12px 14px;display:grid;gap:4px;justify-items:start;line-height:1.4}.jl .top{width:100%;align-items:center}.jl .chip{background:var(--card)}.jl .chip.r{background:#8f1f18}.jl .hg{font-weight:900;font-size:18px}.jl .btn{margin-top:8px;width:100%}.pil{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.pil .cek{border:2px solid var(--line);border-radius:10px;padding:10px 12px}.pil .cek:has(:checked){border-color:var(--pri)}.kelas{border:2px solid var(--line);border-radius:12px;padding:6px 14px 14px;gap:12px}
+/* rute */
+.rute{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.rute li{position:relative;padding:38px 14px 0 0}.rute li:before{content:"";position:absolute;top:10px;left:0;right:0;height:8px;background:var(--mt)}
+.rute li:last-child:before{right:auto;width:24px}.rute li:after{content:"";position:absolute;top:2px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--pri)}
+.rute b{display:block}
+@media(max-width:640px){.rute{grid-template-columns:1fr}.rute li{padding:0 0 22px 42px}.rute li:before{top:4px;bottom:-4px;left:8px;width:8px;height:auto;right:auto}.rute li:last-child:before{display:none}}
+/* formulir */
+form{display:grid;gap:16px}.box{background:var(--card);border-radius:18px;padding:clamp(18px,4vw,32px)}
+label,legend{font-weight:700;display:grid;gap:6px;padding:0}fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}textarea{min-height:88px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:22px;min-height:22px;height:22px;margin:2px 0;accent-color:var(--pri);flex:none}
+.cek{display:flex;gap:10px;align-items:flex-start;font-weight:500;min-height:44px;padding:8px 0}
+small{font-weight:500;color:var(--mute);font-size:14px}
+.dua{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start}
+.err{color:var(--red);font-weight:700}.jebak{position:absolute;left:-9999px}
+/* karcis */
+.tik{background:var(--tick);border-radius:14px;padding:20px;display:grid;gap:12px;position:relative;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0/51% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) 100%/51% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) 0/51% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) 100%/51% no-repeat;padding-inline:26px}
+.tik .n{font-size:clamp(30px,9vw,46px);font-weight:900;line-height:1.1;letter-spacing:.02em}.tik dl{padding:0}
+.chip{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px;background:var(--soft);color:var(--ink)}
+.chip.y{background:var(--yel);color:#063f46}.chip.g{background:#0f6b46;color:#fff}.chip.r{background:#8f1f18;color:#fff}
+/* panel */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px}.tabs .btn{flex:none;min-height:44px}.tabs [aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.list{display:grid;gap:12px}.org{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}.org.x{border-color:var(--yel)}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--blue)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+dialog{border:0;border-radius:18px;padding:22px;width:min(460px,calc(100vw - 32px));background:var(--card);color:var(--ink)}dialog::backdrop{background:#021c20bb}dialog form{gap:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#063f46;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);z-index:9;border:2px solid #fff}
+#demo{background:var(--yel);color:#063f46;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-weight:700}#demo span{flex:1 1 220px}#demo button{font:inherit;font-weight:900;min-height:44px;padding:4px 14px;border:2px solid #063f46;border-radius:10px;background:none;color:inherit;cursor:pointer}
+.kaki{padding:24px max(5vw,16px);background:#053238;color:#fff}.kaki a{color:#fff;min-height:44px;display:inline-flex;align-items:center}.kaki .in{gap:6px}
+#cetak{display:none}.naskah{white-space:pre-line;max-height:46vh;overflow:auto;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-weight:500}
+@media print{body>*{display:none!important}body>#cetak{display:block!important;white-space:pre-line;color:#000;background:#fff;font-size:12pt}#cetak:not(.dok) h1{font-size:20pt;margin-bottom:12pt}.ttd{display:flex;gap:30pt;margin-top:40pt;break-inside:avoid}.ttd div{flex:1;border-top:1px solid #000;padding-top:4pt}#cetak.dok{white-space:normal}#cetak .srt{width:100vw;border-radius:0}}
+.lg{flex:none;height:40px;width:auto}nav .lg{height:36px;margin-right:4px}
+/* dokumen: laporan dan sertifikat, selalu di atas kertas putih */
+dialog.lebar{width:min(860px,calc(100vw - 32px))}.kertas{overflow:auto;max-height:64vh;border:2px solid var(--line);border-radius:10px;background:#fff}
+.srt,.rap{--mt:#d92b2b;--ml:#0b7a75;--ink:#063f46;--mute:#48686c;color:#063f46;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.srt{container-type:inline-size;aspect-ratio:297/209}
+.srt>div{font-size:2.05cqw;line-height:1.45;height:100%;display:grid;grid-template-rows:2.4cqw auto 1fr auto auto;text-align:center}.srt>div:before{content:"";background:linear-gradient(90deg,var(--mt) 50%,var(--pri) 50%)}
+.srt .kp{display:grid;justify-items:center;gap:.9cqw;font-weight:900;font-size:3cqw;line-height:1.2;padding:2.6cqw 5cqw 0}.srt .lg{height:8cqw}.srt .jp{margin-top:.3cqw}
+.srt .is{align-self:center;padding:0 6cqw}.srt h1{font-size:4.6cqw;margin:0 0 1.2cqw;color:var(--pri)}.srt .nm{font-size:6cqw;font-weight:900;line-height:1.15;margin:.5cqw 0 1.1cqw}.srt .nm.pj{font-size:4.2cqw}
+.srt .bw{display:grid;grid-template-columns:1fr 1fr;gap:6cqw;align-items:end;padding:0 7cqw 2.2cqw;text-align:left}.srt .td{text-align:center;justify-self:end;width:30cqw}.srt .td i{display:block;height:9cqw;border-bottom:.2cqw solid #063f46}
+.srt .kk{background:#ffeedd;font-size:1.45cqw;padding:1cqw 5cqw;font-weight:700}
+.rap{padding:22px;font-size:15px;line-height:1.5}.rap h1{font-size:25px;margin:2px 0 14px}.rap .kp{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;line-height:1.15;border-bottom:8px solid var(--pri);padding-bottom:10px;margin-bottom:16px}
+.rap dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0 0 16px}.rap table{width:100%;border-collapse:collapse;margin-bottom:16px}.rap th,.rap td{text-align:left;padding:7px 8px;border-bottom:1px solid #d9c7b6}.rap td+td,.rap th+th{text-align:right}.rap tfoot td{font-weight:900;border-bottom:0;border-top:3px solid #063f46}
+.rap .td{margin:26px 0 0 auto;width:200px;text-align:center;break-inside:avoid}.rap .td i{display:block;height:70px;border-bottom:1px solid #063f46}
+.nil{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));align-items:end}.nil+*{margin-top:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="demo" hidden><span>Versi uji: biaya dan jadwalnya sesuai pilihanmu, nama orangnya karangan.</span><button id="dA" type="button">Lihat panel pengelola</button><button id="dB" type="button">Ulangi data contoh</button></div>
+<nav aria-label="Menu"><a href="#beranda" id="merek">Sekido Nihongo</a><a href="#paket">Paket</a><a href="#daftar">Daftar</a><a id="materi" hidden>Materi</a><a href="#cek" id="ncek">Cek status</a></nav>
+
+<main id="publik">
+<section class="hero" id="beranda">
+  <div class="t"><h1 data-nama>Sekido Nihongo</h1><p id="pembuka" hidden></p>
+  <div class="row"><a class="btn p" href="#daftar" id="ajak">Daftar sekarang</a></div></div>
+  <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Papan nama stasiun Jepang bertuliskan nihongo di peron, dengan kereta dan bukit di belakangnya">
+    <g fill="var(--cloud)"><path d="M690 262a190 190 0 0 1 380 0z" fill="var(--mt)"/><path d="M90 96q8-34 44-30 16-30 50-18 34-8 38 26 26 2 22 22z"/><path d="M930 70q6-26 34-22 14-24 40-12 30-4 30 20 18 2 16 14z"/></g>
+    <path d="M0 260C140 170 260 150 400 214S680 110 830 178s250 10 370 62v200H0z" fill="var(--hill1)"/>
+    <path d="M0 300c180-72 330-40 480-10s300-70 440-40 190 40 280 20v170H0z" fill="var(--hill2)"/>
+    <rect y="332" width="1200" height="14" fill="var(--rail)"/>
+    <g><path d="M-20 208h470q44 0 62 46l22 58q4 14-12 14H-20z" fill="#f4f8fb"/><path d="M-20 208h470q44 0 62 46H-20z" fill="#fff"/><path d="M-20 286h543l11 26q4 14-12 14H-20z" fill="#c9d6e2"/><path d="M-20 278h540l6 14H-20z" fill="var(--pri)"/><path d="M-20 296h548l3 6H-20z" fill="#d92b2b"/>
+      <path d="M456 222h16q18 4 28 34h-44z" fill="#123a63"/><g fill="#123a63"><rect x="20" y="224" width="70" height="36" rx="5"/><rect x="100" y="224" width="70" height="36" rx="5"/><rect x="270" y="224" width="70" height="36" rx="5"/><rect x="350" y="224" width="70" height="36" rx="5"/></g>
+      <g fill="#e6edf3" stroke="#a9bccd" stroke-width="3"><rect x="186" y="220" width="33" height="94"/><rect x="221" y="220" width="33" height="94"/></g><g fill="#123a63"><rect x="192" y="226" width="21" height="38" rx="3"/><rect x="227" y="226" width="21" height="38" rx="3"/></g></g>
+    <rect y="356" width="1200" height="84" fill="var(--plat)"/><rect y="372" width="1200" height="20" fill="#d92b2b"/><g fill="#ffeedd" id="titik"></g>
+    <ellipse cx="640" cy="414" rx="250" ry="9" fill="#0002"/>
+    <g fill="#44566b"><rect x="440" y="150" width="14" height="264"/><rect x="826" y="150" width="14" height="264"/></g><g fill="#2f3e50"><rect x="449" y="150" width="5" height="264"/><rect x="835" y="150" width="5" height="264"/></g>
+    <rect x="404" y="112" width="472" height="216" rx="12" fill="#2f3e50"/><rect x="404" y="106" width="472" height="214" rx="12" fill="#fff"/>
+    <g text-anchor="middle" fill="#063f46" font-family="'Zen Kaku Gothic New','Hiragino Sans',sans-serif"><text x="640" y="186" font-size="72" font-weight="900">にほんご</text><text x="640" y="226" font-size="26" font-weight="700">Nihongo</text>
+      <path d="M404 248h472v34H404z" fill="var(--pri)"/><path d="M620 244h40v42h-40z" fill="#d92b2b"/>
+      <g font-size="18" font-weight="700"><text x="484" y="308">ひらがな Hiragana</text><text x="806" y="308">かいわ Kaiwa</text></g></g>
+  </svg>
+</section>
+
+<section class="band" id="paket"><div class="in"><h2>Pilih paket belajar</h2><p id="muat" class="mute" role="status">Memuat paket…</p><p id="bdaftar" hidden></p><div class="kls" id="kls"></div><p id="info" class="pre" hidden></p></div></section>
+
+<section class="band soft" id="daftar"><div class="in">
+  <h2>Daftar</h2>
+  <p id="tutup" hidden></p>
+  <form id="fd" class="box" hidden>
+    <label>Paket<select id="dpaket" required></select></label>
+    <fieldset id="lcara" hidden><legend>Belajar onsite atau online</legend><div class="pil" id="dcara"></div></fieldset>
+    <fieldset><legend>Umur yang akan belajar</legend>
+      <label class="cek"><input type="radio" name="umur" id="uD" value="dewasa" required> 18 tahun ke atas</label>
+      <label class="cek"><input type="radio" name="umur" id="uA" value="anak"> Di bawah 18 tahun</label></fieldset>
+    <div class="dua">
+      <label>Nama lengkap yang akan belajar<input id="dnama" maxlength="60" autocomplete="off" required></label>
+      <label id="lwali" hidden>Nama orang tua atau wali<input id="dwali" maxlength="60" autocomplete="off"></label>
+      <label><span id="lhp">Nomor WhatsApp</span><input id="dhp" type="tel" inputmode="tel" maxlength="20" placeholder="08…" autocomplete="tel" required></label>
+      <label id="ldur" hidden>Durasi belajar<select id="ddur"></select></label></div>
+    <div class="dua"><label>Bisa membaca hiragana?<select id="dhir" required></select></label><label>Bisa membaca katakana?<select id="dkat" required></select></label></div>
+    <label>Pernah belajar tata bahasa Jepang?<select id="dpeng" required></select></label>
+    <div id="kotes" hidden><button class="btn" type="button" data-tes>Coba tes penempatan</button> <small id="htes">Singkat dan boleh dilewati. Hasilnya dipakai untuk menyarankan titik mulai.</small></div>
+    <div id="dsar" class="saran" role="status" hidden></div>
+    <label>Tujuan belajar<select id="dtuj" required></select></label>
+    <label>Kenapa ingin belajar, dan apa targetmu?<textarea id="dmot" maxlength="500" required></textarea></label>
+    <label>Pertanyaan atau catatan (boleh kosong)<textarea id="dcat" maxlength="300"></textarea></label>
+    <label class="jebak" aria-hidden="true">Situs<input id="dsitus" tabindex="-1" autocomplete="off"></label>
+    <label class="cek"><input type="checkbox" id="dset" required> <span id="lset"></span></label>
+    <div id="pkon" hidden><button class="btn" type="button" data-draf>Baca kontrak belajar</button> <small>Kamu menyetujuinya nanti, setelah diterima.</small></div>
+    <p class="err" id="ed" role="alert" hidden></p>
+    <div><button class="btn p">Kirim pendaftaran</button></div>
+    <small>Data ini hanya dilihat pengajar, dipakai untuk mengurus pendaftaranmu, dan tidak tampil di web. Kamu bisa minta datanya dihapus kapan saja lewat pengajar.</small>
+  </form>
+  <div id="jadi" tabindex="-1" hidden></div>
+</div></section>
+
+<section class="band" id="cara"><div class="in"><h2>Setelah mendaftar</h2><ol class="rute"><li><b>Isi formulir</b><span class="mute">Pilih paket, lalu kirim.</span></li><li><b>Simpan nomormu</b><span class="mute">Nomor pendaftaran langsung muncul di layar.</span></li><li><b>Tunggu kabar</b><span class="mute">Pengajar menghubungimu lewat WhatsApp. Kalau ada kontrak belajar, setujui lewat Cek status.</span></li><li><b>Mulai belajar</b><span class="mute">Ikuti jadwal belajarmu.</span></li></ol></div></section>
+
+<section class="band soft" id="cek"><div class="in"><h2>Cek status pendaftaran</h2>
+  <form id="fc" class="box"><div class="dua"><label>Nomor pendaftaran<input id="cid" placeholder="SN-……" maxlength="12" autocapitalize="characters" autocomplete="off" required></label><label>Nomor WhatsApp yang didaftarkan<input id="chp" type="tel" inputmode="tel" maxlength="20" placeholder="08…" required></label></div><p class="err" id="ec" role="alert" hidden></p><div><button class="btn p">Cek status</button></div></form>
+  <div id="hasil" tabindex="-1" hidden></div></div></section>
+
+<section class="band" id="sertifikat" hidden><div class="in"><h2>Cek keaslian sertifikat</h2>
+  <form id="fk" class="box soft"><label>Nomor sertifikat<input id="kno" placeholder="SK-0000-……" maxlength="20" autocapitalize="characters" autocomplete="off" required></label><p class="err" id="ek" role="alert" hidden></p><div><button class="btn p">Cek sertifikat</button></div></form>
+  <div id="khasil" tabindex="-1" hidden></div></div></section>
+
+<section class="band soft" id="sensei" hidden><div class="in"><h2>Jadi Sensei</h2><p>Kami sedang mencari pengajar bahasa Jepang.</p><div class="dua"><div id="lsy" hidden><h3>Syarat</h3><p class="pre" id="tsy"></p></div><div id="lho" hidden><h3>Honor</h3><p class="pre" id="tho"></p></div></div>
+  <form id="fg" class="box">
+    <div class="dua"><label>Nama lengkap<input id="gnama" maxlength="60" autocomplete="name" required></label><label>Nomor WhatsApp<input id="ghp" type="tel" inputmode="tel" maxlength="20" placeholder="08…" autocomplete="tel" required></label>
+    <label>Kota tempat tinggal<input id="gkota" maxlength="60" required></label><label>Kemampuan bahasa Jepang<select id="glevel" required></select></label></div>
+    <label>Sertifikat bahasa Jepang (boleh kosong)<input id="gbukti" maxlength="120" placeholder="Misalnya JLPT N3, 2024"></label>
+    <label>Pengalaman mengajar<textarea id="gpengalaman" maxlength="600" required></textarea><small>Belum pernah juga boleh, tulis saja apa adanya.</small></label>
+    <div class="dua"><label>Bisa mengajar<select id="gcara" required></select></label><label>Hari dan jam luang<input id="gjam" maxlength="200" required></label></div>
+    <label>Catatan (boleh kosong)<textarea id="gcatatan" maxlength="300"></textarea></label>
+    <label class="jebak" aria-hidden="true">Situs<input id="gsitus" tabindex="-1" autocomplete="off"></label>
+    <label class="cek"><input type="checkbox" id="gset" required> <span>Saya setuju data ini dipakai untuk mengurus lamaran. Kalau diterima, nama saya boleh tampil sebagai pengajar.</span></label>
+    <p class="err" id="eg" role="alert" hidden></p><div><button class="btn p">Kirim lamaran</button></div>
+    <small>Data ini hanya dilihat pengelola kursus. Jangan tulis nomor KTP atau rekening.</small></form>
+  <div id="gjadi" class="tik" tabindex="-1" hidden><b>Lamaran terkirim</b><p>Pengelola akan menghubungimu lewat WhatsApp.</p></div></div></section>
+
+<section class="band" id="pengajar" hidden><div class="in"><h2>Pengajar</h2><h3 id="pnama"></h3><p id="ptentang" class="pre"></p></div></section>
+</main>
+
+<main id="kelola" class="band" hidden><div class="in">
+  <form id="fm" class="box soft"><h2>Masuk pengelola</h2><label>Kata sandi<input id="msandi" type="password" autocomplete="current-password" required></label><p class="err" id="em" role="alert" hidden></p><div><button class="btn p">Masuk</button></div></form>
+  <div id="pn" class="in" style="width:100%" hidden><div class="top"><h2>Panel pengelola</h2><div class="row"><button class="btn" id="segar" type="button">Muat ulang</button><button class="btn" id="keluar" type="button">Keluar</button></div></div>
+    <div class="tabs" id="tb"></div><div id="isi" class="list"></div></div>
+</div></main>
+
+<footer class="kaki"><div class="in"><b data-nama>Sekido Nihongo</b><span id="kontak" hidden></span><a href="#sertifikat" id="ksert" hidden>Cek keaslian sertifikat</a><a href="#sensei" id="ksen" hidden>Lamar jadi Sensei</a><a href="#kelola" id="kkel">Masuk pengelola</a></div></footer>
+<div id="cetak"></div><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>
+{
+const API_URL = ''; // alamat web app Apps Script, diisi saat dipasang
+const AWAL = {"ok":true,"cfg":{"nama":"Sekido Nihongo","pembuka":"","pengajar":"","tentang":"","info":"Kelas grup 2 kali seminggu, 90 menit tiap pertemuan. Biaya paket boleh dibayar per bulan.\nLibur Imlek: 5 sampai 7 Februari 2027.","kontak":"","materi":"","jepang":"赤道日本語教室","logo":"","warna":"","buka":"tidak","mulai":"","batas":"","tunggu":"ya","belum":false,"terbuka":false,"biaya_daftar":"Rp100.000, sekali bayar","sensei_buka":"tidak","sertif":false,"huruf":["Belum","Sebagian","Lancar"],"titik":["Hiragana, lalu katakana","Hiragana","Katakana","N5 Bab 1","N5","N4","Lanjutan"],"pengalaman":["Belum pernah","Pernah, belum setara N5","Setara N5","Setara N4","Setara N3 atau lebih"],"tujuan":["Bekerja di Jepang","Kuliah atau sekolah di Jepang","Lulus ujian JLPT, JFT, atau J.TEST","Hobi dan budaya","Wisata ke Jepang","Lainnya"],"kontrak":""},"paket":[{"id":"kef83d6ce81","nama":"Dasar","level":"Hiragana dan katakana","ket":"Mulai dari nol. Hiragana dan katakana sekaligus, bekal wajib sebelum bab N5.","durasi":["1 bulan (8 pertemuan)"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Sabtu dan Minggu, 15.30 sampai 17.00 WIB","mulai":"Sabtu, 16 Januari 2027","biaya":"Rp350.000","min":4,"kuota":10,"pengajar":"","sisa":10},{"cara":"online","jadwal":"Selasa dan Kamis, 19.30 sampai 21.00 WIB","mulai":"","biaya":"Rp300.000","min":0,"kuota":0,"pengajar":"","sisa":null}]},{"id":"k83e2d82ed3","nama":"Hiragana","level":"Huruf pertama","ket":"Hiragana saja, huruf Jepang yang pertama.","durasi":["2 minggu (4 pertemuan)"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Sabtu dan Minggu, 15.30 sampai 17.00 WIB","mulai":"Sabtu, 16 Januari 2027","biaya":"Rp175.000","min":4,"kuota":10,"pengajar":"","sisa":10},{"cara":"online","jadwal":"Selasa dan Kamis, 19.30 sampai 21.00 WIB","mulai":"","biaya":"Rp150.000","min":0,"kuota":0,"pengajar":"","sisa":null}]},{"id":"k2cf16e1039","nama":"Katakana","level":"Setelah hiragana","ket":"Katakana saja, untuk yang sudah bisa hiragana.","durasi":["2 minggu (4 pertemuan)"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Sabtu dan Minggu, 15.30 sampai 17.00 WIB","mulai":"Sabtu, 16 Januari 2027","biaya":"Rp175.000","min":4,"kuota":10,"pengajar":"","sisa":10},{"cara":"online","jadwal":"Selasa dan Kamis, 19.30 sampai 21.00 WIB","mulai":"","biaya":"Rp150.000","min":0,"kuota":0,"pengajar":"","sisa":null}]},{"id":"k19c91ef58e","nama":"Pemula","level":"Awal N5","ket":"Bab-bab awal N5, untuk yang sudah bisa hiragana dan katakana.","durasi":["2 bulan (16 pertemuan)"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Sabtu dan Minggu, 15.30 sampai 17.00 WIB","mulai":"Sabtu, 16 Januari 2027","biaya":"Rp700.000 (Rp350.000 per bulan)","min":4,"kuota":10,"pengajar":"","sisa":10},{"cara":"online","jadwal":"Selasa dan Kamis, 19.30 sampai 21.00 WIB","mulai":"","biaya":"Rp600.000 (Rp300.000 per bulan)","min":0,"kuota":0,"pengajar":"","sisa":null}]},{"id":"kf48ec208fb","nama":"N5","level":"Bab 1 sampai tuntas","ket":"N5 sampai tuntas dari Bab 1: tata bahasa, kosakata, dan kanji.","durasi":["5 bulan (40 pertemuan)"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Sabtu dan Minggu, 15.30 sampai 17.00 WIB","mulai":"Sabtu, 16 Januari 2027","biaya":"Rp1.750.000 (Rp350.000 per bulan)","min":4,"kuota":10,"pengajar":"","sisa":10},{"cara":"online","jadwal":"Selasa dan Kamis, 19.30 sampai 21.00 WIB","mulai":"","biaya":"Rp1.500.000 (Rp300.000 per bulan)","min":0,"kuota":0,"pengajar":"","sisa":null}]},{"id":"k97277afd05","nama":"N4","level":"Setelah N5","ket":"Untuk yang sudah menyelesaikan N5 atau setara.","durasi":["4 bulan (32 pertemuan)"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Sabtu dan Minggu, 15.30 sampai 17.00 WIB","mulai":"Sabtu, 16 Januari 2027","biaya":"Rp1.600.000 (Rp400.000 per bulan)","min":4,"kuota":10,"pengajar":"","sisa":10},{"cara":"online","jadwal":"Selasa dan Kamis, 19.30 sampai 21.00 WIB","mulai":"","biaya":"Rp1.400.000 (Rp350.000 per bulan)","min":0,"kuota":0,"pengajar":"","sisa":null}]},{"id":"k711818c1a6","nama":"Privat","level":"Satu murid, satu pengajar","ket":"Belajar sendiri dengan pengajar, mulai dari kemampuanmu sekarang.","durasi":["Sesuai kesepakatan"],"status":"tutup","kelas":[{"cara":"onsite","jadwal":"Disepakati dengan pengajar","mulai":"Disepakati dengan pengajar","biaya":"Rp100.000 per 60 menit","min":0,"kuota":0,"pengajar":"","sisa":null},{"cara":"online","jadwal":"Disepakati dengan pengajar","mulai":"Disepakati dengan pengajar","biaya":"Rp100.000 per 60 menit","min":0,"kuota":0,"pengajar":"","sisa":null}]}]}; // paket yang tampil sebelum API_URL diisi, dari buat-contoh.js
+const D = window.CONTOH, $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const simpan = (s, k, v) => { try { v == null ? s().removeItem(k) : s().setItem(k, v); } catch (e) {} }, baca = (s, k) => { try { return s().getItem(k); } catch (e) { return null; } };
+const LS = () => localStorage, SS = () => sessionStorage;
+let U = null, P = null, tok = baca(SS, 'kj_t'), tabNow = 'pendaftar', saring = 'semua', qCari = '', qPaket = '', rid = '';
+
+async function api(action, b = {}) {
+  let r;
+  if (D) { await new Promise(s => setTimeout(s, 150)); r = D.kirim({ ...b, action }); }
+  else if (!API_URL && AWAL && action === 'info') return AWAL;
+  else {
+    if (!API_URL) throw new Error('Web ini sedang disiapkan.');
+    try { r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...b, action }) })).json(); } catch (e) { throw new Error('Koneksi bermasalah. Coba kirim lagi, datamu tidak akan tercatat dua kali.'); }
+  }
+  if (!r.ok) throw new Error(r.error); return r;
+}
+const pesan = t => { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(pesan.t); pesan.t = setTimeout(() => { e.hidden = true; }, 3500); };
+const salah = (id, t) => { $(id).textContent = t || ''; $(id).hidden = !t; };
+async function sibuk(f, id, kerja) { // kunci tombol selama mengirim
+  const b = f.querySelector('button:not([type=button])'), t = b.textContent; b.disabled = true; b.textContent = 'Sebentar…'; if (id) salah(id);
+  try { await kerja(); } catch (e) { if (id) salah(id, e.message); else pesan(e.message); } finally { b.disabled = false; b.textContent = t; }
+}
+const BL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const tgl = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})(.*)/); return m ? +m[3] + ' ' + BL[m[2] - 1] + ' ' + m[1] + m[4].replace(':', '.').replace(' ', ', ') : s; };
+const wa = (hp, t) => 'https://wa.me/' + (D ? '' : hp) + '?text=' + encodeURIComponent(t);
+const S = { baru: ['Menunggu konfirmasi', 'y'], tunggu: ['Daftar tunggu', ''], diterima: ['Diterima', 'g'], ditolak: ['Tidak diterima', 'r'], batal: ['Dibatalkan', ''] };
+const chip = s => `<span class="chip ${S[s][1]}">${S[s][0]}</span>`;
+const dl = l => `<dl>${l.filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`;
+
+/* ---------- halaman umum ---------- */
+function gambarUmum() {
+  const c = U.cfg, ada = U.paket.filter(k => k.status === 'buka'), bisa = ada.filter(k => k.kelas.some(j => j.sisa !== 0 || c.tunggu === 'ya')), buka = c.terbuka && bisa.length > 0;
+  document.querySelectorAll('[data-nama]').forEach(e => { e.textContent = c.nama; }); if (!D) document.title = c.nama;
+  $('merek').innerHTML = merek(c, c.nama); document.documentElement.style.setProperty('--pri', c.warna || '#0b7a75'); $('sertifikat').hidden = $('ksert').hidden = !U.cfg.sertif;
+  $('pembuka').textContent = c.pembuka; $('pembuka').hidden = !c.pembuka;
+  $('info').textContent = c.info; $('info').hidden = !c.info;
+  $('materi').hidden = !c.materi; if (c.materi) $('materi').href = c.materi;
+  $('pengajar').hidden = !c.pengajar && !c.tentang; $('pnama').textContent = c.pengajar; $('ptentang').textContent = c.tentang;
+  $('bdaftar').hidden = !c.biaya_daftar; $('bdaftar').innerHTML = `Biaya pendaftaran: <b>${esc(c.biaya_daftar)}</b>.`;
+  const sb = c.sensei_buka === 'ya'; $('sensei').hidden = $('ksen').hidden = !sb;
+  if (sb) { $('tsy').textContent = c.sensei_syarat; $('lsy').hidden = !c.sensei_syarat; $('tho').textContent = c.sensei_honor; $('lho').hidden = !c.sensei_honor; [['glevel', c.level_sensei], ['gcara', c.cara_sensei]].forEach(x => { if (!$(x[0]).options.length) $(x[0]).innerHTML = '<option value="">Pilih</option>' + x[1].map(y => `<option>${esc(y)}</option>`).join(''); }); }
+  if (!D && !API_URL) { $('cek').hidden = $('kkel').hidden = $('ncek').hidden = true; }
+  $('kontak').hidden = !c.kontak; if (c.kontak) $('kontak').innerHTML = `Ada pertanyaan? <a href="${esc(wa(c.kontak, 'Halo, saya mau bertanya tentang ' + c.nama + '.'))}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>`;
+  $('muat').hidden = U.paket.length > 0; $('muat').textContent = 'Paket belum diumumkan. Silakan kembali lagi nanti.';
+  $('kls').innerHTML = U.paket.map((k, i) => {
+    return `<article class="stn"><header><div class="no">SN<b>${String(i + 1).padStart(2, '0')}</b></div><div><h3>${esc(k.nama)}</h3><span class="mute">${esc(k.level)}</span></div></header>${k.ket ? `<p class="pre ket">${esc(k.ket)}</p>` : ''}
+    ${dl([['Durasi', k.durasi.join(' atau ')]])}
+    <footer>${k.kelas.map(j => { const pn = j.sisa === 0, bk = c.terbuka && k.status === 'buka' && (!pn || c.tunggu === 'ya');
+      return `<div class="jl"><div class="top"><h3>${CR[j.cara]}</h3>${k.status !== 'buka' ? '<span class="chip">Belum dibuka</span>' : pn ? '<span class="chip r">Penuh</span>' : j.sisa != null ? `<span class="chip">Sisa ${j.sisa} dari ${j.kuota} kursi</span>` : ''}</div><div class="hg">${esc(j.biaya || 'Biaya belum diumumkan')}</div><div>${esc(j.jadwal || 'Jadwal belum diumumkan')}</div><div>${j.mulai === j.jadwal ? '' : j.mulai ? 'Mulai ' + esc(j.mulai) : 'Tanggal mulai belum diumumkan'}</div>${j.min > 1 ? `<div class="mute">Kelas berjalan mulai ${j.min} murid.</div>` : ''}${j.pengajar ? `<div class="mute">Pengajar: ${esc(j.pengajar)}</div>` : ''}${bk ? `<button class="btn ${pn ? '' : 'p'}" type="button" data-pilih="${esc(k.id)}" data-cara="${j.cara}">${pn ? 'Daftar tunggu ' + j.cara : 'Pilih ' + j.cara}</button>` : ''}</div>`; }).join('')}</footer></article>`;
+  }).join('');
+  const t = $('dpaket'), lama = t.value || draf.dpaket;
+  t.innerHTML = '<option value="">Pilih paket</option>' + bisa.map(k => `<option value="${esc(k.id)}">${esc(k.nama)}</option>`).join(''); t.value = bisa.some(k => k.id === lama) ? lama : '';
+  if (!$('dpeng').options.length) { ['dhir', 'dkat'].forEach(i => { $(i).innerHTML = '<option value="">Pilih</option>' + c.huruf.map(x => `<option>${esc(x)}</option>`).join(''); $(i).value = draf[i] || ''; }); $('dpeng').innerHTML = '<option value="">Pilih</option>' + c.pengalaman.map(x => `<option>${esc(x)}</option>`).join(''); $('dpeng').value = draf.dpeng || ''; $('dtuj').innerHTML = '<option value="">Pilih</option>' + c.tujuan.map(x => `<option>${esc(x)}</option>`).join(''); $('dtuj').value = draf.dtuj || ''; }
+  saranUbah();
+  $('pkon').hidden = !c.kontrak; paketUbah(draf.ddur, draf.dcara);
+  $('fd').hidden = !buka || !$('jadi').hidden; $('tutup').hidden = buka || !$('jadi').hidden; $('ajak').textContent = buka ? 'Daftar sekarang' : 'Lihat paket'; $('ajak').href = buka ? '#daftar' : '#paket';
+  $('tutup').textContent = c.belum ? 'Pendaftaran dibuka ' + tgl(c.mulai) + '.' : c.terbuka && ada.length ? 'Semua paket sudah penuh.' : 'Pendaftaran belum dibuka.';
+  if (c.terbuka && c.batas) { $('tutup').hidden = !$('jadi').hidden; $('tutup').textContent = buka ? 'Pendaftaran ditutup ' + tgl(c.batas) + '.' : $('tutup').textContent; }
+}
+const CR = { onsite: 'Onsite', online: 'Online' }, caraPilih = () => (document.querySelector('[name=dcara]:checked') || {}).value || '';
+function paketUbah(v, cr) {
+  const k = U && U.paket.find(x => x.id === $('dpaket').value), l = k ? k.kelas : [], s = cr || caraPilih();
+  $('lcara').hidden = !k; $('dcara').innerHTML = l.map(j => { const tutup = j.sisa === 0 && U.cfg.tunggu !== 'ya'; return `<label class="cek"><input type="radio" name="dcara" value="${j.cara}" required${tutup ? ' disabled' : j.cara === s || l.length === 1 ? ' checked' : ''}> <span><b>${CR[j.cara]}</b>${tutup ? ' (penuh)' : j.sisa === 0 ? ' (daftar tunggu)' : ''}<br>${esc(j.biaya)}<br><small>${esc(j.jadwal)}</small></span></label>`; }).join('');
+  durasiUbah(v);
+}
+function durasiUbah(v) {
+  const k = U && U.paket.find(x => x.id === $('dpaket').value), l = k ? k.durasi : [], t = $('ddur'), s = v || t.value;
+  $('ldur').hidden = !l.length; t.required = l.length > 0; t.innerHTML = (l.length > 1 ? '<option value="">Pilih</option>' : '') + l.map(x => `<option>${esc(x)}</option>`).join(''); t.value = l.includes(s) ? s : l.length === 1 ? l[0] : '';
+}
+/* titik mulai: huruf wajib sebelum bab N5; nilai tes mengoreksi pengakuan "Lancar" */
+const PAKET_TITIK = { 'Hiragana, lalu katakana': 'Dasar', Hiragana: 'Hiragana', Katakana: 'Katakana', 'N5 Bab 1': 'Pemula', N5: 'N5', N4: 'N4' };
+let nilaiTes = null, titik = '';
+function titikMulai() {
+  if (!$('dhir').value || !$('dkat').value || !$('dpeng').value) return '';
+  const lulus = l => !nilaiTes || !nilaiTes[l] || nilaiTes[l][0] / nilaiTes[l][1] >= 0.7, h = $('dhir').value === 'Lancar' && lulus('Hiragana'), k = $('dkat').value === 'Lancar' && lulus('Katakana');
+  if (!h) return k ? 'Hiragana' : 'Hiragana, lalu katakana';
+  if (!k) return 'Katakana';
+  if (nilaiTes) return !lulus('Dasar') || !lulus('Pemula') ? 'N5 Bab 1' : !lulus('N5') ? 'N5' : !nilaiTes.N4 || !lulus('N4') ? 'N4' : 'Lanjutan';
+  return ['N5 Bab 1', 'N5 Bab 1', 'N4', 'Lanjutan', 'Lanjutan'][$('dpeng').selectedIndex - 1];
+}
+function saranUbah() {
+  titik = titikMulai(); $('dsar').hidden = !titik; if (!titik) return;
+  const n = PAKET_TITIK[titik], k = n && U.paket.find(x => x.nama.trim().toLowerCase() === n.toLowerCase()), bisa = k && [...$('dpaket').options].some(o => o.value === k.id), sama = k && $('dpaket').value === k.id;
+  $('dsar').innerHTML = `<span>Saran titik mulai: <b>${esc(titik)}</b>.${titik === 'Lanjutan' ? ' Pengajar akan membicarakan materinya denganmu.' : sama ? ' Paketmu sudah cocok.' : k ? ` Paket yang cocok: ${esc(k.nama)}${bisa ? '.' : ', tetapi belum bisa dipilih.'}` : ''}</span>${bisa && !sama ? `<button class="btn" type="button" data-pakai="${esc(k.id)}">Pakai paket ${esc(k.nama)}</button>` : ''}`;
+}
+async function muatUmum() { try { U = await api('info'); gambarUmum(); } catch (e) { $('muat').hidden = false; $('muat').textContent = e.message.replace(/ Coba kirim.*/, ' Muat ulang halaman ini.'); $('tutup').hidden = false; $('tutup').textContent = 'Formulir belum bisa dimuat.'; } }
+function umurUbah() {
+  const a = $('uA').checked; $('lwali').hidden = !a; $('dwali').required = a;
+  $('lhp').textContent = a ? 'Nomor WhatsApp orang tua atau wali' : 'Nomor WhatsApp';
+  $('lset').textContent = a ? 'Saya orang tua atau wali, atau sudah mendapat izin mereka, dan setuju data ini dipakai untuk mengurus pendaftaran.' : 'Saya setuju data ini dipakai untuk mengurus pendaftaran.';
+}
+/* isian yang belum dikirim tetap ada bila halaman termuat ulang */
+let draf = {}; try { draf = JSON.parse(baca(SS, 'kj_d') || '{}') || {}; } catch (e) {}
+['dnama', 'dwali', 'dhp', 'dcat', 'dmot'].forEach(i => { if (draf[i]) $(i).value = draf[i]; }); if (draf.umur === 'anak') $('uA').checked = true; if (draf.umur === 'dewasa') $('uD').checked = true; umurUbah();
+$('dpaket').addEventListener('change', () => paketUbah());
+$('fd').addEventListener('input', () => { umurUbah(); saranUbah(); rid = ''; draf = { umur: $('uA').checked ? 'anak' : $('uD').checked ? 'dewasa' : '' }; ['dpaket', 'dnama', 'dwali', 'dhp', 'dhir', 'dkat', 'dpeng', 'dcat', 'dtuj', 'dmot', 'ddur'].forEach(i => { draf[i] = $(i).value; }); draf.dcara = caraPilih(); simpan(SS, 'kj_d', JSON.stringify(draf)); });
+
+const BY = { '': 'Belum tercatat', sebagian: 'Sebagian', lunas: 'Lunas' };
+function karcis(d, baru) {
+  const k = d.paket, link = D ? '' : ' ' + location.href.split('#')[0] + '#cek';
+  const kata = { baru: 'Pengajar akan menghubungimu lewat WhatsApp.', tunggu: `Kelas ${k.cara} sedang penuh. Kamu di urutan ${d.urutan} daftar tunggu dan otomatis naik bila ada kursi kosong.`, diterima: 'Selamat, kursimu sudah aman.', ditolak: 'Pendaftaran ini belum bisa diterima.', batal: 'Pendaftaran ini sudah dibatalkan.' }[d.status];
+  return `<div class="tik"><div class="top"><b>${baru ? 'Pendaftaran tercatat' : 'Status pendaftaran'}</b>${chip(d.status)}</div><div><small>Nomor pendaftaran</small><div class="n">${esc(d.id)}</div></div>
+  ${dl([['Nama', d.nama], ['Paket', k.nama + (k.cara ? ', ' + k.cara : '')], ['Jadwal', k.jadwal], ['Mulai', k.mulai], ['Durasi', d.durasi], ['Pengajar', k.pengajar], ['Biaya', k.biaya], ['Pendaftaran', d.biaya_daftar], ['Pembayaran', d.bayar || d.status === 'diterima' ? BY[d.bayar] + (d.bayar_ket ? ', ' + d.bayar_ket : '') : ''], [d.paket.cara === 'online' ? 'Tautan kelas' : 'Tempat', d.tempat], ['Belajar dari', d.titik], ['Didaftarkan', tgl(d.tgl)], ['Kontrak', d.kontrak ? 'Disetujui ' + tgl(d.kontrak.tgl) : d.kontrak_baru ? (d.kontrak_baru.siap ? 'Menunggu persetujuanmu' : 'Sedang disiapkan pengajar') : '']])}
+  <p>${kata}</p>${d.pesan ? `<p class="pre"><b>Pesan pengajar:</b> ${esc(d.pesan)}</p>` : ''}${d.bayar_info ? `<p class="pre"><b>Cara membayar:</b> ${esc(d.bayar_info)}</p>` : ''}</div>
+  <div class="row" style="margin-top:14px">${!baru && d.kontrak_baru && d.kontrak_baru.siap ? '<button class="btn p" type="button" data-setuju>Baca dan setujui kontrak</button>' : ''}${d.kontrak ? '<button class="btn" type="button" data-lihat>Lihat kontrak</button>' : ''}${!baru && d.rapor ? '<button class="btn" type="button" data-raporku>Laporan belajar</button>' : ''}${!baru ? (d.sertifikat || []).map(s => `<button class="btn p" type="button" data-sertifku="${esc(s.no)}">Sertifikat ${esc(s.nama_paket)}</button>`).join('') : ''}${baru ? `<button class="btn p" type="button" data-salin="${esc(d.id)}">Salin nomor</button><a class="btn" target="_blank" rel="noopener" href="${esc('https://wa.me/?text=' + encodeURIComponent('Nomor pendaftaran ' + U.cfg.nama + ': ' + d.id + '. Cek status dengan nomor ini dan nomor WhatsApp yang didaftarkan.' + link))}">Simpan ke WhatsApp</a><button class="btn" type="button" data-lagi>Daftarkan orang lain</button>` : S[d.status] && ['baru', 'tunggu', 'diterima'].includes(d.status) ? '<button class="btn d" type="button" data-batal>Batalkan pendaftaran</button>' : ''}</div>`;
+}
+$('fd').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'ed', async () => {
+  rid ||= [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const r = await api('daftar', { rid, paket: $('dpaket').value, cara: caraPilih(), umur: $('uA').checked ? 'anak' : 'dewasa', nama: $('dnama').value, wali: $('dwali').value, hp: $('dhp').value, hira: $('dhir').value, kata: $('dkat').value, titik, pengalaman: $('dpeng').value, catatan: $('dcat').value, tujuan: $('dtuj').value, motivasi: $('dmot').value, durasi: $('ddur').value, tes: hasilTes, situs: $('dsitus').value, setuju: $('dset').checked });
+  $('jadi').innerHTML = karcis(r.daftar, true); $('jadi').hidden = false; $('fd').hidden = true; $('tutup').hidden = true;
+  $('fd').reset(); umurUbah(); paketUbah(); rid = ''; hasilTes = ''; draf = {}; simpan(SS, 'kj_d'); simpan(LS, 'kj_no', r.daftar.id); $('cid').value = r.daftar.id;
+  $('daftar').scrollIntoView(); $('jadi').focus({ preventScroll: true }); muatUmum();
+}); };
+let cek = null, kartu = null;
+$('fc').onsubmit = e => { e.preventDefault(); $('hasil').hidden = true; sibuk(e.target, 'ec', async () => { cek = { id: $('cid').value, hp: $('chp').value }; const r = await api('cek', cek); kartu = r.daftar; $('hasil').innerHTML = karcis(r.daftar); $('hasil').hidden = false; $('hasil').focus(); }); };
+$('cid').value = baca(LS, 'kj_no') || '';
+
+$('fg').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'eg', async () => { const v = { setuju: $('gset').checked }; ['nama', 'hp', 'kota', 'level', 'bukti', 'pengalaman', 'cara', 'jam', 'catatan', 'situs'].forEach(i => { v[i] = $('g' + i).value; }); await api('lamar', v); $('fg').reset(); $('fg').hidden = true; $('gjadi').hidden = false; $('gjadi').focus(); }); };
+
+/* ---------- kontrak ---------- */
+function lihatKontrak(k) {
+  $('dlg').innerHTML = `<div style="display:grid;gap:14px"><h3>Kontrak belajar</h3><div class="naskah" tabindex="0">${esc(k.isi)}</div>${k.tgl ? `<p>Disetujui ${esc(k.nama)}${k.wali ? ' dan ' + esc(k.wali) : ''}, ${tgl(k.tgl)} (versi ${esc(k.versi)}).</p>` : ''}<div class="row">${k.tgl ? '<button class="btn p" type="button" data-cetak>Cetak</button>' : ''}<button class="btn" type="button" data-tutup>Tutup</button></div></div>`;
+  $('cetak').className = ''; $('hal').textContent = ''; judulCetak = 'Kontrak belajar';
+  if (k.tgl) $('cetak').innerHTML = `<h1>Kontrak belajar</h1>${esc(k.isi)}\n\nDisetujui lewat web oleh ${esc(k.nama)}${k.wali ? ' dan ' + esc(k.wali) : ''}, ${tgl(k.tgl)} WIB, versi ${esc(k.versi)}.<div class="ttd"><div>Pengajar</div><div>Murid</div>${k.wali ? '<div>Orang tua atau wali</div>' : ''}</div>`;
+  $('dlg').showModal();
+}
+/* ---------- laporan & sertifikat ---------- */
+/* tanda Sekido: matahari di atas laut khatulistiwa; diganti bila alamat logo diisi di Pengaturan */
+const logo = c => c.logo ? `<img class="lg" src="${esc(c.logo)}" alt="">` : '<svg class="lg" viewBox="6 8 88 84" aria-hidden="true"><path fill="var(--mt)" d="M22 46a34 34 0 0 1 68 0z"/><path fill="var(--ml)" d="M10 54a34 34 0 0 0 68 0z"/></svg>';
+const merek = (c, n) => logo(c) + `<span>${esc(n)}${c.jepang ? `<span class="jp" lang="ja">${esc(c.jepang)}</span>` : ''}</span>`, angka = x => x === '' || x == null ? '' : String(x).replace('.', ',');
+function raporHtml(r, m, c) {
+  const bobot = r.nilai.some(x => x[1] !== '');
+  return `<div class="rap"><div class="kp">${merek(c, c.nama)}</div><h1>Laporan hasil belajar</h1><dl><dt>Nama</dt><dd>${esc(m.nama)}</dd><dt>Nomor</dt><dd>${esc(m.id)}</dd><dt>Paket</dt><dd>${esc(m.paket)}</dd>${m.durasi ? `<dt>Durasi</dt><dd>${esc(m.durasi)}</dd>` : ''}${r.pertemuan ? `<dt>Kehadiran</dt><dd>${esc(r.hadir)} dari ${esc(r.pertemuan)} pertemuan</dd>` : ''}</dl>
+  <table><thead><tr><th>Komponen</th>${bobot ? '<th>Bobot</th>' : ''}<th>Nilai</th></tr></thead><tbody>${r.nilai.map(x => `<tr><td>${esc(x[0])}</td>${bobot ? `<td>${x[1]}%</td>` : ''}<td>${angka(x[2]) || 'Belum dinilai'}</td></tr>`).join('')}</tbody>${r.akhir !== '' ? `<tfoot><tr><td${bobot ? ' colspan="2"' : ''}>Nilai akhir${r.lulus != null ? ` (${r.lulus ? 'lulus' : 'belum lulus'}, batas ${esc(r.batas)})` : ''}</td><td>${angka(r.akhir)}</td></tr></tfoot>` : ''}</table>
+  ${r.catatan ? `<h3 style="font-size:16px">Catatan pengajar</h3><p class="pre">${esc(r.catatan)}</p>` : ''}<div class="td">${tgl(r.tgl)}<i></i>${esc(m.pengajar || c.pengajar)}</div></div>`;
+}
+function sertifHtml(s, c) {
+  return `<div class="srt"><div><div class="kp">${merek(c, s.kursus)}</div><div class="is"><h1>Sertifikat Kelulusan</h1><div>Diberikan kepada</div><div class="nm${s.nama.length > 28 ? ' pj' : ''}">${esc(s.nama)}</div><div>yang telah menyelesaikan paket <b>${esc(s.nama_paket)}</b><br>di ${esc(s.kursus)} pada ${tgl(s.selesai)}.</div></div>
+  <div class="bw"><div>Nomor <b>${esc(s.no)}</b><br>Terbit ${tgl(s.terbit)}<br>${D ? 'Cek keaslian di web kursus' : 'Cek keaslian: ' + esc(location.href.split('#')[0].replace(/^https?:\/\//, '')) + '#sertifikat'}</div><div class="td">Pengajar<i></i><b>${esc(s.pengajar)}</b></div></div>
+  <div class="kk">Tanda selesai belajar dari ${esc(s.kursus)}. Bukan hasil ujian resmi JLPT, JFT-Basic, atau J.TEST.</div></div></div>`;
+}
+function dokumen(judul, html, tidur) {
+  $('dlg').innerHTML = `<div style="display:grid;gap:14px"><h3>${esc(judul)}</h3><div class="kertas" tabindex="0">${html}</div><div class="row"><button class="btn p" type="button" data-cetak>Cetak atau simpan PDF</button><button class="btn" type="button" data-tutup>Tutup</button></div></div>`;
+  $('dlg').className = 'lebar'; $('cetak').className = 'dok'; $('cetak').innerHTML = html; $('hal').textContent = `@page{size:A4${tidur ? ' landscape' : ''};margin:${tidur ? 0 : '14mm'}}`; judulCetak = judul; if (!$('dlg').open) $('dlg').showModal();
+}
+let judulCetak = '';
+$('dlg').addEventListener('close', () => { $('dlg').className = ''; });
+$('fk').onsubmit = e => { e.preventDefault(); $('khasil').hidden = true; sibuk(e.target, 'ek', async () => { const s = (await api('cek_sertifikat', { no: $('kno').value })).sertifikat, ok = s.status === 'berlaku';
+  $('khasil').innerHTML = `<div class="tik"><div class="top"><b>Sertifikat ${esc(s.no)}</b><span class="chip ${ok ? 'g' : 'r'}">${ok ? 'Asli dan berlaku' : 'Sudah dicabut'}</span></div>${dl([['Nama', s.nama], ['Paket', s.nama_paket], ['Kursus', s.kursus], ['Selesai', tgl(s.selesai)], ['Terbit', tgl(s.terbit)]])}</div>`; $('khasil').hidden = false; $('khasil').focus(); }); };
+/* ---------- tes penempatan: soal di tes.json, hasilnya hanya petunjuk untuk pengajar ---------- */
+let TES = null, hasilTes = '';
+async function muatTes() {
+  try { TES = window.TES || (D ? null : await (await fetch('tes.json')).json()); } catch (e) {}
+  if (TES && TES.soal && TES.soal.length) $('kotes').hidden = false; else TES = null;
+}
+function bukaTes() {
+  dialog(`<h3>Tes penempatan</h3><p class="mute">${TES.soal.length} soal. Tidak tahu jawabannya? Kosongkan saja.</p><div class="naskah" style="white-space:normal;display:grid;gap:18px">${TES.soal.map((s, i) => `<fieldset><legend>${i + 1}. <span lang="ja">${esc(s.tanya)}</span></legend>${s.pilihan.map((p, j) => `<label class="cek"><input type="radio" name="t${i}" value="${j}"> <span lang="ja">${esc(p)}</span></label>`).join('')}</fieldset>`).join('')}</div>`, 'Selesai', async () => {
+    const per = {}; let n = 0; TES.soal.forEach((s, i) => { const x = document.querySelector(`#dlg [name=t${i}]:checked`), b = !!x && +x.value === s.benar, l = s.level || ''; per[l] = per[l] || [0, 0]; per[l][1]++; if (b) { n++; per[l][0]++; } });
+    hasilTes = `${n} dari ${TES.soal.length} benar` + (Object.keys(per).length > 1 ? ' (' + Object.entries(per).map(([l, v]) => `${l} ${v[0]}/${v[1]}`).join(', ') + ')' : ''); nilaiTes = per; saranUbah(); $('htes').textContent = 'Hasil: ' + hasilTes + '. Ikut terkirim bersama pendaftaranmu.'; rid = '';
+  });
+}
+muatTes();
+
+/* ---------- dialog ---------- */
+function dialog(isi, tombol, kerja, bahaya) {
+  const d = $('dlg'); d.innerHTML = `<form>${isi}<p class="err" id="edlg" role="alert" hidden></p><div class="row"><button class="btn ${bahaya ? 'd' : 'p'}">${tombol}</button><button class="btn" type="button" data-tutup>Kembali</button></div></form>`;
+  d.querySelector('form').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'edlg', async () => { await kerja(); d.close(); }); }; d.showModal();
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button,[data-kabar]'); if (!b) return; const d = b.dataset;
+  if ('tutup' in d) $('dlg').close();
+  else if (d.pilih) { $('jadi').hidden = true; gambarUmum(); $('dpaket').value = d.pilih; draf.dpaket = d.pilih; draf.dcara = d.cara; paketUbah('', d.cara); saranUbah(); $('daftar').scrollIntoView(); }
+  else if (d.salin) { try { await navigator.clipboard.writeText(d.salin); pesan('Tersalin.'); } catch (x) { pesan('Tekan lama nomornya untuk menyalin.'); } }
+  else if (d.pakai) { $('dpaket').value = d.pakai; paketUbah(); $('fd').dispatchEvent(new Event('input')); }
+  else if ('tes' in d) bukaTes();
+  else if ('draf' in d) lihatKontrak({ isi: U.cfg.kontrak.replace(/\{(\w+)\}/g, (a, n) => ({ pengajar: U.cfg.pengajar, kursus: U.cfg.nama })[n] || '(' + n + ')') });
+  else if ('lihat' in d) lihatKontrak(kartu.kontrak);
+  else if ('cetak' in d) { if (D) pesan('Cetak bisa dipakai setelah web terpasang.'); else { const t = document.title; document.title = judulCetak || t; window.print(); document.title = t; } }
+  else if ('raporku' in d) dokumen('Laporan ' + kartu.nama, raporHtml(kartu.rapor, { nama: kartu.nama, id: kartu.id, paket: kartu.paket.nama + ', ' + kartu.paket.cara, pengajar: kartu.paket.pengajar, durasi: kartu.durasi }, U.cfg));
+  else if (d.sertifku) { const s = kartu.sertifikat.find(x => x.no === d.sertifku); dokumen('Sertifikat ' + s.nama, sertifHtml(s, U.cfg), 1); }
+  else if ('setuju' in d) { const k = kartu.kontrak_baru; dialog(`<h3>Kontrak belajar</h3><div class="naskah" tabindex="0">${esc(k.isi)}</div>${cekb('sm', `Saya, ${esc(kartu.nama)}, sudah membaca dan menyetujui kontrak ini.`)}${k.anak ? cekb('sw', 'Saya orang tua atau wali murid, sudah membaca dan menyetujui kontrak ini.') : ''}`, 'Setuju', async () => { const r = await api('setuju', { ...cek, isi: k.isi, murid: $('sm').checked, wali: k.anak && $('sw').checked }); kartu = r.daftar; $('hasil').innerHTML = karcis(kartu); pesan('Kontrak disetujui.'); }); }
+  else if ('lagi' in d) { $('jadi').hidden = true; gambarUmum(); $('daftar').scrollIntoView(); }
+  else if ('batal' in d) dialog('<h3>Batalkan pendaftaran?</h3><p>Kursimu diberikan ke orang lain. Untuk ikut lagi, kamu harus mendaftar ulang.</p>', 'Ya, batalkan', async () => { const r = await api('batal', cek); kartu = r.daftar; $('hasil').innerHTML = karcis(r.daftar); muatUmum(); }, 1);
+  else if (P) klikPanel(b, d);
+});
+
+/* ---------- panel ---------- */
+const perlu = p => p.status !== 'batal' && p.status !== 'tunggu' && p.kabar !== p.status;
+const SR = { semua: ['Semua', () => 1], baru: ['Perlu diputuskan', p => p.status === 'baru'], kabar: ['Belum dikabari', p => p.status !== 'baru' && perlu(p)], tunggu: ['Daftar tunggu', p => p.status === 'tunggu'], bayar: ['Belum lunas', p => p.status === 'diterima' && p.bayar !== 'lunas'], kontrak: ['Belum setuju kontrak', p => P.cfg.kontrak_pakai === 'ya' && p.status === 'diterima' && !p.kontrak] };
+const jl = p => { const k = kls(p.paket); return { jadwal: k[p.cara + '_jadwal'], mulai: k[p.cara + '_mulai'], biaya: k[p.cara + '_biaya'], pengajar: k[p.cara + '_pengajar'] }; };
+const kls = id => P.paket.find(k => k.id === id) || { nama: '' };
+function teksWa(p) {
+  const k = { ...jl(p), nama: kls(p.paket).nama + ' ' + p.cara }, tempat = P.cfg['tempat_' + p.cara], anak = p.umur === 'anak', siapa = anak ? p.nama : 'kamu', c = P.cfg;
+  const isi = { baru: `Pendaftaran ${anak ? p.nama : 'kamu'} di paket ${k.nama} sudah saya terima dan sedang saya cek.`, tunggu: `Paket ${k.nama} sedang penuh, jadi ${siapa} masuk daftar tunggu. Saya kabari begitu ada kursi kosong.`,
+    diterima: `Selamat, ${siapa} diterima di paket ${k.nama}.` + (k.jadwal ? `\nJadwal: ${k.jadwal}` : '') + (k.mulai ? `\nMulai: ${k.mulai}` : '') + (tempat ? `\n${p.cara === 'online' ? 'Tautan kelas' : 'Tempat'}: ${tempat}` : '') + (p.durasi ? `\nDurasi: ${p.durasi}` : '') + (p.bayar !== 'lunas' ? (k.biaya ? `\nBiaya: ${k.biaya}` : '') + (c.biaya_daftar ? `\nBiaya pendaftaran: ${c.biaya_daftar}` : '') + (c.bayar_info ? `\n${c.bayar_info}` : '') : '') + (c.kontrak_pakai === 'ya' && !p.kontrak ? `\n\nSebelum mulai, baca dan setujui kontrak belajar lewat Cek status${D ? '' : ': ' + location.href.split('#')[0] + '#cek'}` : ''),
+    ditolak: `Mohon maaf, pendaftaran ${siapa} di paket ${k.nama} belum bisa saya terima.`, batal: `Pendaftaran ${siapa} di paket ${k.nama} sudah dibatalkan.` }[p.status];
+  return `Halo ${p.wali || p.nama}, ini dari ${c.nama}.\n\n${isi}${p.pesan ? '\n' + p.pesan : ''}\n\nNomor pendaftaran: ${p.id}`;
+}
+function gambarPanel() {
+  $('fm').hidden = !!P; $('pn').hidden = !P; if (!P) return;
+  $('tb').innerHTML = [['pendaftar', 'Pendaftar'], ['paket', 'Paket'], ['sensei', 'Sensei' + (P.sensei.some(x => x.status === 'baru') ? ' (' + P.sensei.filter(x => x.status === 'baru').length + ')' : '')], ['atur', 'Pengaturan']].map(t => `<button class="btn" type="button" data-tab="${t[0]}" aria-pressed="${t[0] === tabNow}">${t[1]}</button>`).join('');
+  ({ pendaftar: gPendaftar, paket: gPaket, sensei: gSensei, atur: gAtur })[tabNow]();
+}
+function gPendaftar() {
+  const n = P.pendaftar;
+  $('isi').innerHTML = `${P.cfg.buka !== 'ya' ? '<p><span class="chip r">Pendaftaran ditutup</span> Buka lewat Pengaturan.</p>' : ''}<div class="tabs">${Object.entries(SR).map(([k, v]) => `<button class="btn" type="button" data-saring="${k}" aria-pressed="${k === saring}">${v[0]} (${n.filter(v[1]).length})</button>`).join('')}</div>
+  <div class="dua"><label>Cari nama atau nomor<input id="qc" type="search" value="${esc(qCari)}"></label><label>Paket<select id="qk"><option value="">Semua paket</option>${P.paket.flatMap(k => Object.keys(CR).filter(n => k[n] === 'ya').map(n => [k.id + '|' + n, k.nama + ', ' + n])).map(x => `<option value="${esc(x[0])}"${x[0] === qPaket ? ' selected' : ''}>${esc(x[1])}</option>`).join('')}</select></label></div><div class="list" id="orang"></div>`;
+  $('qc').oninput = e => { qCari = e.target.value; gOrang(); }; $('qk').onchange = e => { qPaket = e.target.value; gOrang(); }; gOrang();
+}
+function gOrang() {
+  const q = qCari.toLowerCase(), qa = q.replace(/\D/g, '').replace(/^0/, ''), l = P.pendaftar.filter(p => SR[saring][1](p) && (!qPaket || p.paket + '|' + p.cara === qPaket) && (!q || (p.nama + ' ' + p.wali + ' ' + p.id).toLowerCase().includes(q) || (qa.length > 2 && p.hp.includes(qa)))); if (saring !== 'tunggu') l.reverse();
+  $('orang').innerHTML = l.map(p => `<article class="org ${p.status === 'baru' || perlu(p) ? 'x' : ''}"><div class="top"><h3>${esc(p.nama)}</h3><div class="row">${p.status === 'diterima' ? `<span class="chip ${p.bayar === 'lunas' ? 'g' : 'y'}">${{ lunas: 'Lunas', sebagian: 'Bayar sebagian' }[p.bayar] || 'Belum bayar'}</span>` : ''}${chip(p.status)}</div></div>
+  <p>${esc(kls(p.paket).nama)}, ${esc(p.cara)}${p.wali ? `<br><span class="mute">Wali: ${esc(p.wali)}</span>` : ''}${p.naik ? '<br><b>Naik dari daftar tunggu.</b>' : ''}${p.status !== 'baru' && perlu(p) ? '<br><b>Belum dikabari.</b>' : ''}</p>${p.catatan ? `<p class="pre">“${esc(p.catatan)}”</p>` : ''}
+  <div class="row">${p.status === 'baru' || p.status === 'tunggu' ? `<button class="btn p" type="button" data-terima="${p.id}">Terima</button>` : ''}<a class="btn" target="_blank" rel="noopener" data-kabar="${p.id}" href="${esc(wa(p.hp, teksWa(p)))}">WhatsApp</a>${p.status === 'diterima' ? `<button class="btn" type="button" data-bayar="${p.id}">Catat bayar</button><button class="btn" type="button" data-nilai="${p.id}">${p.rapor ? 'Ubah laporan' : 'Isi laporan'}</button>` : ''}</div>${p.rapor ? `<div class="row"><button class="btn" type="button" data-rapor="${p.id}">Lihat laporan</button>${p.sertifikat ? `<button class="btn" type="button" data-sertif="${p.id}">Lihat sertifikat</button>` : p.status === 'diterima' ? `<button class="btn" type="button" data-terbit="${p.id}">Terbitkan sertifikat</button>` : ''}</div>` : ''}
+  <details><summary>Detail dan pilihan lain</summary>${`<div class="stn" style="border:0;background:none">${dl([['Nomor', p.id], ['WhatsApp', '+' + p.hp], ['Umur', p.umur === 'anak' ? 'Di bawah 18 tahun' : '18 tahun ke atas'], ['Hiragana', p.hira], ['Katakana', p.kata], ['Tata bahasa', p.pengalaman], ['Titik mulai', p.titik], ['Tes penempatan', p.tes], ['Tujuan', p.tujuan], ['Motivasi', p.motivasi], ['Durasi', p.durasi], ['Pembayaran', p.bayar_ket], ['Kontrak', p.kontrak ? 'Disetujui, ' + p.kontrak.replace(/\d{4}-.*/, tgl) : p.status === 'diterima' ? 'Belum disetujui' : ''], ['Didaftarkan', tgl(p.tgl)], ['Pesanmu', p.pesan]])}</div>`}
+  <div class="row">${['ditolak', 'batal'].includes(p.status) ? `<button class="btn" type="button" data-pulih="${p.id}">Aktifkan lagi</button>` : `<button class="btn d" type="button" data-tolak="${p.id}">${p.status === 'diterima' ? 'Keluarkan' : 'Tolak'}</button>`}<button class="btn" type="button" data-pindah="${p.id}">Ubah paket atau titik mulai</button>${p.kontrak ? `<button class="btn" type="button" data-kontrak="${p.id}">Lihat kontrak</button>` : ''}${p.sertifikat ? `<button class="btn d" type="button" data-cabut="${p.id}">Cabut sertifikat</button>` : ''}<button class="btn d" type="button" data-hapus="${p.id}">Hapus data</button></div></details></article>`).join('') || `<p class="mute">${P.pendaftar.length ? 'Tidak ada yang cocok.' : 'Belum ada pendaftar.'}</p>`;
+}
+/* satu pengajar tidak bisa memegang dua kelas grup di jam yang sama */
+function bentrok() {
+  const m = {}; P.paket.filter(k => k.status === 'buka').forEach(k => Object.keys(CR).forEach(n => { const j = k[n + '_jadwal']; if (k[n] === 'ya' && /\d/.test(j)) { const x = j.toLowerCase().trim() + '|' + (k[n + '_pengajar'] || P.cfg.pengajar); (m[x] = m[x] || { j, g: k[n + '_pengajar'] || P.cfg.pengajar || 'pengajar utama', l: [] }).l.push(k.nama + ' ' + n); } }));
+  return Object.values(m).filter(x => x.l.length > 1);
+}
+function gPaket() {
+  $('isi').innerHTML = `<div><button class="btn p" type="button" data-paket="">Tambah paket</button></div>${bentrok().map(x => `<p class="saran"><span><b>Jadwal bentrok.</b> ${esc(x.l.join(', '))} sama-sama ${esc(x.j)} dengan ${esc(x.g)}. Buka salah satu dulu, atau ganti jadwal atau pengajarnya.</span></p>`).join('')}<p class="mute">Kursi yang kosong otomatis diisi dari daftar tunggu.</p>` + P.paket.map(k =>
+    `<article class="org"><div class="top"><h3>${esc(k.nama)}</h3><span class="chip ${k.status === 'buka' ? 'g' : ''}">${{ buka: 'Dibuka', tutup: 'Belum dibuka', sembunyi: 'Disembunyikan' }[k.status]}</span></div>${Object.keys(CR).filter(n => k[n] === 'ya').map(n => { const q = +k[n + '_kuota'], t = k.terisi[n], mn = +k[n + '_min'], tg = P.pendaftar.filter(p => p.paket === k.id && p.cara === n && p.status === 'tunggu').length;
+      return `<p>${CR[n]}: ${t} murid${q ? ` dari ${q} kursi` : ', kuota belum diisi'}${tg ? `, ${tg} di daftar tunggu` : ''}${t && t < mn ? `, kurang ${mn - t} untuk mulai` : ''}${k[n + '_pengajar'] ? `<br><span class="mute">Pengajar: ${esc(k[n + '_pengajar'])}</span>` : ''}</p>${q ? `<div class="bar"><i style="width:${Math.min(100, t / q * 100)}%"></i></div>` : ''}`; }).join('')}<div class="row"><button class="btn" type="button" data-paket="${esc(k.id)}">Ubah</button><button class="btn" type="button" data-geser="${esc(k.id)}" data-naik="1" aria-label="Naikkan ${esc(k.nama)}">Naik</button><button class="btn" type="button" data-geser="${esc(k.id)}" aria-label="Turunkan ${esc(k.nama)}">Turun</button></div></article>`).join('');
+}
+const TS = { baru: ['Baru', 'y'], wawancara: ['Wawancara', ''], diterima: ['Diterima', 'g'], ditolak: ['Tidak diterima', 'r'] };
+function gSensei() {
+  const c = P.cfg, tx = x => `Halo ${x.nama}, ini dari ${c.nama}.\n\n` + { baru: 'Lamaranmu sebagai Sensei sudah saya terima.', wawancara: 'Saya ingin berbicara denganmu tentang lamaran Sensei. Kapan kamu punya waktu?', diterima: 'Selamat, kamu diterima sebagai Sensei. Saya hubungi lagi untuk jadwalnya.', ditolak: 'Terima kasih sudah melamar. Saat ini lamaranmu belum bisa saya terima.' }[x.status];
+  $('isi').innerHTML = `<form id="fl" class="box soft">${cekb('lbuka', '<b>Lamaran Sensei dibuka</b>', c.sensei_buka)}${area('lsyarat', 'Syarat', c.sensei_syarat, 1000, 'Tampil di web saat lamaran dibuka.')}${area('lhonor', 'Honor', c.sensei_honor, 300, 'Tampil di web. Kosongkan kalau ingin membahasnya langsung.')}<p class="err" id="el" role="alert" hidden></p><div><button class="btn p">Simpan</button></div></form>
+  <p class="mute">Sensei yang diterima bisa dipilih sebagai pengajar di menu Paket.</p>` + (P.sensei.slice().reverse().map(x => `<article class="org ${x.status === 'baru' ? 'x' : ''}"><div class="top"><h3>${esc(x.nama)}</h3><span class="chip ${TS[x.status][1]}">${TS[x.status][0]}</span></div><div class="stn" style="border:0;background:none">${dl([['Bahasa Jepang', x.level], ['Sertifikat', x.bukti], ['Bisa mengajar', x.cara], ['Waktu luang', x.jam], ['Kota', x.kota], ['Pengalaman', x.pengalaman], ['Catatan', x.catatan], ['Dikirim', tgl(x.tgl)]])}</div>
+  <div class="row"><select data-tahap="${esc(x.id)}" aria-label="Tahap ${esc(x.nama)}" style="width:auto">${Object.entries(TS).map(([k, v]) => `<option value="${k}"${k === x.status ? ' selected' : ''}>${v[0]}</option>`).join('')}</select><a class="btn" target="_blank" rel="noopener" href="${esc(wa(x.hp, tx(x)))}">WhatsApp</a><button class="btn d" type="button" data-hs="${esc(x.id)}">Hapus</button></div></article>`).join('') || '<p class="mute">Belum ada lamaran.</p>');
+  $('fl').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'el', async () => { P = await adm('sensei_atur', { buka: $('lbuka').checked, syarat: $('lsyarat').value, honor: $('lhonor').value }); pesan('Tersimpan.'); muatUmum(); }); };
+  $('isi').querySelectorAll('[data-tahap]').forEach(t => { t.onchange = () => ubah('sensei_tahap', { id: t.dataset.tahap, status: t.value }, 'Tahap diganti.').catch(x => { pesan(x.message); gambarPanel(); }); });
+}
+const isian = (id, l, v, x = '', kecil = '') => `<label>${l}<input id="${id}" value="${esc(v)}" ${x}>${kecil ? `<small>${kecil}</small>` : ''}</label>`;
+const area = (id, l, v, m, kecil = '') => `<label>${l}<textarea id="${id}" maxlength="${m}">${esc(v)}</textarea>${kecil ? `<small>${kecil}</small>` : ''}</label>`;
+const cekb = (id, l, v) => `<label class="cek"><input type="checkbox" id="${id}"${v === 'ya' ? ' checked' : ''}> <span>${l}</span></label>`;
+function gAtur() {
+  const c = P.cfg;
+  $('isi').innerHTML = `<form id="fa" class="box soft">${cekb('abuka', '<b>Pendaftaran dibuka</b>', c.buka)}<div class="dua">${isian('amulai', 'Mulai tanggal (boleh kosong)', c.mulai, 'type="date"')}${isian('abatas', 'Sampai tanggal (boleh kosong)', c.batas, 'type="date"')}</div>
+  ${cekb('atunggu', 'Paket penuh tetap menerima daftar tunggu', c.tunggu)}${cekb('aotomatis', 'Terima otomatis selama masih ada kursi', c.otomatis)}
+  ${isian('aemail', 'Email pemberitahuan', c.email, 'type="email" maxlength="100"', 'Dikirim tiap ada pendaftar baru. Kosongkan bila tidak perlu.')}
+  <h3>Yang tampil di web</h3>${isian('anama', 'Nama kursus', c.nama, 'maxlength="60" required')}${isian('apembuka', 'Kalimat pembuka', c.pembuka, 'maxlength="200"')}${isian('apengajar', 'Nama pengajar', c.pengajar, 'maxlength="100"')}${area('atentang', 'Tentang pengajar', c.tentang, 600)}${area('ainfo', 'Informasi tambahan', c.info, 1500)}
+  ${isian('akontak', 'Nomor WhatsApp untuk bertanya', c.kontak, 'type="tel" maxlength="20"', 'Semua pengunjung web bisa melihat nomor ini.')}${isian('abiaya_daftar', 'Biaya pendaftaran', c.biaya_daftar, 'maxlength="80"', 'Kosongkan bila tidak ada.')}${area('abayar_info', 'Cara membayar', c.bayar_info, 500, 'Hanya terlihat oleh murid yang diterima.')}${area('atempat_onsite', 'Tempat kelas onsite', c.tempat_onsite, 300, 'Hanya terlihat oleh murid onsite yang diterima.')}${area('atempat_online', 'Tautan kelas online', c.tempat_online, 300, 'Hanya terlihat oleh murid online yang diterima.')}
+  <h3>Kontrak belajar</h3>${cekb('akontrak_pakai', 'Minta murid yang diterima menyetujui kontrak', c.kontrak_pakai)}${area('akontrak', 'Naskah kontrak (versi ' + esc(c.kontrak_versi) + ')', c.kontrak, 8000, 'Lengkapi semua bagian [isi: ...]. Tulisan dalam kurung kurawal, seperti {biaya}, diisi otomatis dari data paket dan murid.')}
+  <h3>Laporan dan sertifikat</h3>${area('akomponen', 'Komponen nilai', c.komponen, 600, 'Satu per baris. Tambahkan bobot bila perlu, misalnya Kosakata: 20. Jumlah semua bobot harus 100.')}${isian('anilai_lulus', 'Batas lulus', c.nilai_lulus, 'type="number" inputmode="numeric" min="0" max="100"', 'Kosong berarti sertifikat bisa terbit tanpa cek nilai.')}
+  <h3>Logo dan warna</h3>${isian('ajepang', 'Nama Jepang', c.jepang, 'maxlength="40" lang="ja"')}${isian('alogo', 'Alamat gambar logo', c.logo, 'maxlength="200"', 'Kosong berarti memakai tanda Sekido.')}${isian('awarna', 'Warna utama', c.warna || '#0b7a75', 'type="color"')}
+  <h3>Materi</h3>${isian('amateri', 'Alamat halaman materi', c.materi, 'maxlength="200"', 'Menu Materi muncul di web setelah ini diisi.')}
+  <p class="err" id="ea" role="alert" hidden></p><div><button class="btn p">Simpan pengaturan</button></div></form>
+  <form id="fs" class="box soft"><h3>Ganti kata sandi</h3><div class="dua"><label>Kata sandi lama<input id="slama" type="password" autocomplete="current-password" required></label><label>Kata sandi baru<input id="sbaru" type="password" minlength="8" autocomplete="new-password" required><small>Minimal 8 huruf atau angka.</small></label></div><p class="err" id="es" role="alert" hidden></p><div><button class="btn">Ganti kata sandi</button></div></form>`;
+  $('fa').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'ea', async () => { const v = {}; ['mulai', 'batas', 'email', 'nama', 'pembuka', 'pengajar', 'tentang', 'info', 'kontak', 'bayar_info', 'biaya_daftar', 'tempat_onsite', 'tempat_online', 'materi', 'kontrak', 'komponen', 'nilai_lulus', 'logo', 'jepang', 'warna'].forEach(k => { v[k] = $('a' + k).value; }); ['buka', 'tunggu', 'otomatis', 'kontrak_pakai'].forEach(k => { v[k] = $('a' + k).checked; }); P = await adm('atur', { cfg: v }); pesan('Pengaturan tersimpan.'); muatUmum(); }); };
+  $('fs').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'es', async () => { const r = await adm('sandi', { lama: $('slama').value, baru: $('sbaru').value }); tok = r.token; simpan(SS, 'kj_t', tok); e.target.reset(); pesan('Kata sandi diganti.'); }); };
+}
+async function adm(a, b) {
+  try { return await api(a, { ...b, token: tok }); }
+  catch (e) { if (e.message !== 'SESI') throw e; P = null; tok = null; simpan(SS, 'kj_t'); if ($('dlg').open) $('dlg').close(); gambarPanel(); throw new Error('Sesi berakhir. Masuk lagi.'); }
+}
+const ubah = async (a, b, t) => { P = await adm(a, b); gambarPanel(); muatUmum(); if (t) pesan(t); };
+async function klikPanel(b, d) {
+  const org = i => P.pendaftar.find(p => p.id === i);
+  try {
+    if (d.tab) { tabNow = d.tab; gambarPanel(); }
+    else if (d.saring) { saring = d.saring; gPendaftar(); $('tb').scrollIntoView({ block: 'nearest' }); }
+    else if (d.terima) { b.disabled = true; await ubah('status', { id: d.terima, status: 'diterima' }, 'Diterima. Kabari lewat tombol WhatsApp.'); }
+    else if (d.pulih) { b.disabled = true; await ubah('status', { id: d.pulih, status: 'baru' }, 'Aktif lagi.'); }
+    else if (d.bayar) { const p = org(d.bayar); dialog(`<h3>Pembayaran ${esc(p.nama)}</h3><label>Status<select id="bs">${[['', 'Belum bayar'], ['sebagian', 'Sebagian, misalnya bayar per bulan'], ['lunas', 'Lunas']].map(x => `<option value="${x[0]}"${x[0] === p.bayar ? ' selected' : ''}>${x[1]}</option>`).join('')}</select></label>${area('bk', 'Catatan (boleh kosong)', p.bayar_ket, 200, 'Misalnya: Januari dan Februari sudah dibayar. Murid bisa melihatnya.')}`, 'Simpan', () => ubah('bayar', { id: p.id, bayar: $('bs').value, ket: $('bk').value }, 'Pembayaran tercatat.')); }
+    else if (d.kabar) { const id = d.kabar; if (org(id).kabar !== org(id).status) setTimeout(() => ubah('dikabari', { id }).catch(x => pesan(x.message)), 300); }
+    else if (d.tolak) { const p = org(d.tolak); dialog(`<h3>${p.status === 'diterima' ? 'Keluarkan' : 'Tolak'} ${esc(p.nama)}?</h3>${area('tp', 'Pesan untuk pendaftar (boleh kosong)', '', 300, 'Tampil saat pendaftar mengecek status.')}`, p.status === 'diterima' ? 'Keluarkan' : 'Tolak', () => ubah('status', { id: p.id, status: 'ditolak', pesan: $('tp').value }), 1); }
+    else if (d.nilai) { const p = org(d.nilai), k = kls(p.paket), r = p.rapor || { nilai: [], tampil: 'ya' }, lama = n => (r.nilai.find(x => x[0] === n) || [])[2];
+      dialog(`<h3>Laporan ${esc(p.nama)}</h3><p class="mute">Paket ${esc(k.nama)}. Nilai 0 sampai 100, yang belum dinilai biarkan kosong.</p><div class="nil">${k.komp.map((x, i) => isian('n' + i, esc(x[0]) + (x[1] !== '' ? ` (${x[1]}%)` : ''), angka(lama(x[0])), 'inputmode="decimal" maxlength="6"')).join('')}</div>${k.komp.some(x => x[1] === '') ? '<small>Nilai akhir muncul setelah bobotnya diisi di Pengaturan.</small>' : ''}
+      <div class="nil">${isian('nh', 'Hadir', r.hadir || '', 'type="number" inputmode="numeric" min="0" max="999"')}${isian('np', 'Dari pertemuan', r.pertemuan || '', 'type="number" inputmode="numeric" min="0" max="999"')}</div>${area('nc', 'Catatan untuk murid', r.catatan || '', 600)}${cekb('nt', 'Murid bisa melihatnya lewat Cek status', r.tampil)}`, 'Simpan laporan',
+      () => ubah('rapor', { id: p.id, nilai: k.komp.map((x, i) => $('n' + i).value), susunan: JSON.stringify(k.komp.map(x => x[0])), hadir: $('nh').value, pertemuan: $('np').value, catatan: $('nc').value, tampil: $('nt').checked }, 'Laporan tersimpan.')); }
+    else if (d.rapor) { const p = org(d.rapor); dokumen('Laporan ' + p.nama, raporHtml(p.rapor, { nama: p.nama, id: p.id, paket: kls(p.paket).nama + ', ' + p.cara, pengajar: jl(p).pengajar, durasi: p.durasi }, P.cfg)); }
+    else if (d.sertif) { const p = org(d.sertif); dokumen('Sertifikat ' + p.nama, sertifHtml(p.sertifikat, P.cfg), 1); }
+    else if (d.terbit) { const p = org(d.terbit), hari = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jakarta' }).format(new Date()); dialog(`<h3>Terbitkan sertifikat</h3><p>Untuk <b>${esc(p.nama)}</b>, paket ${esc(kls(p.paket).nama)}. Periksa ejaan namanya dulu, karena nama ini tercetak dan tampil saat nomornya dicek.</p>${isian('ts', 'Selesai belajar', hari, `type="date" max="${hari}" required`)}${P.cfg.nilai_lulus === '' ? '<small>Batas lulus belum diatur, jadi nilainya tidak dicek.</small>' : ''}`, 'Terbitkan', () => ubah('sertifikat', { id: p.id, selesai: $('ts').value }, 'Sertifikat terbit.')); }
+    else if (d.cabut) { const p = org(d.cabut); dialog(`<h3>Cabut sertifikat ${esc(p.nama)}?</h3><p>Nomor ${esc(p.sertifikat.no)} akan tampil sebagai sudah dicabut. Kamu bisa menerbitkan yang baru.</p>`, 'Cabut', () => ubah('sertifikat_cabut', { no: p.sertifikat.no }), 1); }
+    else if (d.geser) { b.disabled = true; await ubah('paket_geser', { id: d.geser, naik: !!d.naik }); }
+    else if (d.kontrak) { const r = await adm('kontrak_lihat', { id: d.kontrak }); lihatKontrak(r.kontrak); }
+    else if (d.pindah) { const p = org(d.pindah), cr = id => Object.keys(CR).filter(n => kls(id)[n] === 'ya').map(n => `<option value="${n}"${n === p.cara ? ' selected' : ''}>${CR[n]}</option>`).join(''), dr = id => (kls(id).durasi || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => `<option${x === p.durasi ? ' selected' : ''}>${esc(x)}</option>`).join('');
+      dialog(`<h3>Ubah paket atau titik mulai</h3><label>Paket<select id="pk">${P.paket.map(k => `<option value="${esc(k.id)}"${k.id === p.paket ? ' selected' : ''}>${esc(k.nama)}</option>`).join('')}</select></label><label>Kelas<select id="pc">${cr(p.paket)}</select></label><label>Durasi<select id="pd">${dr(p.paket)}</select></label><label>Titik mulai<input id="pt" list="lt" maxlength="60" value="${esc(p.titik || '')}"></label><datalist id="lt">${U ? U.cfg.titik.map(x => `<option>${esc(x)}</option>`).join('') : ''}</datalist>${p.kontrak ? '<p>Kalau paket, kelas, atau durasinya berubah, murid perlu menyetujui kontrak lagi.</p>' : ''}`, 'Simpan', () => ubah('pindah', { id: p.id, paket: $('pk').value, cara: $('pc').value, durasi: $('pd').value, titik: $('pt').value }, 'Tersimpan.')); $('pk').onchange = () => { $('pd').innerHTML = dr($('pk').value); $('pc').innerHTML = cr($('pk').value); }; }
+    else if (d.hapus) { const p = org(d.hapus); dialog(`<h3>Hapus data ${esc(p.nama)}?</h3><p>Pendaftaran, kontrak, dan laporannya hilang dan tidak bisa dikembalikan dari sini.${p.sertifikat ? ' Sertifikatnya juga tidak bisa dicek lagi.' : ''}</p>`, 'Hapus', () => ubah('hapus', { id: p.id }), 1); }
+    else if (d.hs) { const x = P.sensei.find(y => y.id === d.hs); dialog(`<h3>Hapus lamaran ${esc(x.nama)}?</h3><p>Datanya hilang dan tidak bisa dikembalikan dari sini.</p>`, 'Hapus', () => ubah('sensei_hapus', { id: x.id }), 1); }
+    else if ('hk' in d) { b.disabled = true; try { await ubah('paket_hapus', { id: d.hk }); $('dlg').close(); } catch (x) { salah('edlg', x.message); b.disabled = false; } }
+    else if ('paket' in d) { const k = P.paket.find(x => x.id === d.paket) || { status: 'buka' };
+      dialog(`<h3>${k.id ? 'Ubah paket' : 'Tambah paket'}</h3>${isian('knama', 'Nama paket', k.nama, 'maxlength="60" required')}${isian('klevel', 'Level', k.level, 'maxlength="40"')}${area('kdurasi', 'Pilihan durasi', k.durasi, 300, 'Satu pilihan per baris.')}${area('kket', 'Keterangan', k.ket, 300)}${Object.keys(CR).map(n => { const v = f => k[n + '_' + f] || '', g = v('pengajar'), l = [...new Set([g, ...P.sensei.filter(x => x.status === 'diterima').map(x => x.nama)].filter(Boolean))]; return `<fieldset class="kelas">${cekb('k' + n, `<b>Kelas ${n}</b>`, k[n])}<div id="g${n}" style="display:grid;gap:12px"${k[n] === 'ya' ? '' : ' hidden'}>${isian(n + 'jadwal', 'Jadwal', v('jadwal'), 'maxlength="100"')}${isian(n + 'mulai', 'Mulai belajar', v('mulai'), 'maxlength="60"')}${isian(n + 'biaya', 'Biaya', v('biaya'), 'maxlength="80"')}<div class="nil">${isian(n + 'min', 'Murid minimal', v('min'), 'type="number" inputmode="numeric" min="0" max="9999"')}${isian(n + 'kuota', 'Kuota', v('kuota'), 'type="number" inputmode="numeric" min="0" max="9999"')}</div><label>Pengajar<select id="${n}pengajar"><option value="">${esc(P.cfg.pengajar || 'Pengajar utama')}</option>${l.map(x => `<option${x === g ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label></div></fieldset>`; }).join('')}${area('kkomponen', 'Komponen nilai khusus paket ini', k.komponen, 600, 'Satu per baris, misalnya Kosakata: 20. Kosong berarti memakai yang di Pengaturan.')}
+      <label>Status<select id="kstatus">${[['buka', 'Dibuka'], ['tutup', 'Tampil, belum dibuka'], ['sembunyi', 'Disembunyikan']].map(s => `<option value="${s[0]}"${s[0] === k.status ? ' selected' : ''}>${s[1]}</option>`).join('')}</select></label>${k.id ? `<div><button class="btn d" type="button" data-hk="${esc(k.id)}">Hapus paket</button></div>` : ''}`, 'Simpan paket',
+      () => ubah('paket', { paket: { id: k.id, ...Object.fromEntries(['nama', 'level', 'ket', 'status', 'durasi', 'komponen'].map(f => [f, $('k' + f).value])), ...Object.fromEntries(Object.keys(CR).map(n => [n, { ada: $('k' + n).checked, ...Object.fromEntries(['jadwal', 'mulai', 'biaya', 'min', 'kuota', 'pengajar'].map(f => [f, $(n + f).value])) }])) } }, 'Paket tersimpan.')); Object.keys(CR).forEach(n => { $('k' + n).onchange = e => { $('g' + n).hidden = !e.target.checked; }; }); }
+  } catch (x) { pesan(x.message); b.disabled = false; }
+}
+$('fm').onsubmit = e => { e.preventDefault(); sibuk(e.target, 'em', async () => { P = await api('masuk', { sandi: $('msandi').value }); tok = P.token; simpan(SS, 'kj_t', tok); $('msandi').value = D ? 'contoh123' : ''; gambarPanel(); }); };
+$('segar').onclick = async () => { try { await ubah('data', {}, 'Data terbaru dimuat.'); } catch (x) { pesan(x.message); } };
+$('keluar').onclick = () => { api('keluar', { token: tok }).catch(() => {}); P = null; tok = null; simpan(SS, 'kj_t'); gambarPanel(); };
+
+/* ---------- pindah halaman ---------- */
+async function rute() {
+  const k = location.hash === '#kelola'; $('publik').hidden = k; $('kelola').hidden = !k; if (D) $('dA').textContent = k ? 'Lihat sebagai pendaftar' : 'Lihat panel pengelola';
+  if (!k) { const e = location.hash.length > 1 && $(location.hash.slice(1)); if (e) e.scrollIntoView(); else scrollTo(0, 0); return; }
+  scrollTo(0, 0); gambarPanel(); if (!P && tok) { try { P = await adm('data', {}); gambarPanel(); } catch (e) {} }
+}
+addEventListener('hashchange', rute);
+$('titik').innerHTML = Array.from({ length: 50 }, (_, i) => `<circle cx="${12 + i * 24}" cy="378" r="3"/><circle cx="${12 + i * 24}" cy="387" r="3"/>`).join('');
+if (D) { $('demo').hidden = false; $('mdemo').hidden = false; $('msandi').value = 'contoh123';
+  $('dA').onclick = () => { location.hash = location.hash === '#kelola' ? '#beranda' : '#kelola'; };
+  $('dB').onclick = () => { D.ulang(); P = null; tok = null; $('jadi').hidden = $('hasil').hidden = true; muatUmum(); gambarPanel(); pesan('Data contoh kembali seperti awal.'); }; }
+muatUmum(); rute();
+}
+</script>
+</body>
+</html>
