@@ -68,7 +68,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px 
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script>
 {
-const API_URL = ''; // alamat web app Apps Script, sama dengan index.html
+const API_URL = 'https://script.google.com/macros/s/AKfycbxJ30U9av3QzSO-Q-Z0tmqrk_xLZFHnquWolx3BAWOp6xGPl0UK8k0L6jGVeiyubJsF/exec'; // alamat web app Apps Script, sama dengan index.html
 const D = window.CONTOH, $ = i => document.getElementById(i), VDO = 'https://vdo.ninja';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const ss = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { return null; } };
